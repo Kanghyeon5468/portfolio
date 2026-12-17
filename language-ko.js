@@ -860,4 +860,152 @@ const koreanTranslations = {
     "구간 {index} · 동일 비중 대비",
   "Fold {index} · vs GARCH":
     "구간 {index} · GARCH 대비",
+
+  // QuantCore dataset and development history
+  "Development timeline":
+    "개발 및 연구 타임라인",
+  "From the first SPY trading prototype to QuantCore’s current research and planned validation.":
+    "첫 SPY 자동매매 프로토타입부터 현재 연구와 향후 검증 계획까지 정리했습니다.",
+  "QuantCore development milestones":
+    "QuantCore 개발 및 연구 이력",
+  "Historical IEX data coverage":
+    "IEX 데이터 규모 및 수집 기간",
+  "July 1, 2025 – November 24, 2026 · AAPL, MSFT, NVDA, TSLA, SPY":
+    "2025년 7월 1일~2026년 11월 24일 · AAPL, MSFT, NVDA, TSLA, SPY",
+  "Raw 1-minute bars":
+    "원천 1분봉",
+  "Valid regular-session bars":
+    "유효 정규장 분봉",
+  "Trading sessions":
+    "거래 세션",
+  "Minute bars are checked against the regular-session calendar for duplicates and missing sessions. The paper strategy aggregates them into daily bars for its moving-average signal. Daily open and close use the first open and last close, highs and lows use session extrema, and volumes are summed.":
+    "정규장 일정에 맞춰 분봉 중복과 거래일 누락을 확인합니다. 모의투자 전략에서는 분봉을 일봉으로 집계해 이동평균 신호를 계산합니다. 일봉의 시가와 종가는 첫 분봉의 시가와 마지막 분봉의 종가를, 고가와 저가는 장중 최댓값과 최솟값을 사용합니다. 거래량은 합산합니다.",
+  "The intraday study uses SPY as the market benchmark for the four individual stocks and builds 15- and 60-minute targets from aligned minute bars. Incomplete windows are excluded. Features must be available by forecast time.":
+    "장중 연구는 네 종목의 시장 대비 성과를 계산할 때 SPY를 기준으로 삼습니다. 시각을 맞춘 1분봉으로 15분·60분 예측 목표를 만듭니다. 관측이 불완전한 구간은 제외하고, 예측 시점까지 이용 가능한 입력만 사용합니다.",
+  "Research question":
+    "연구 가설과 동기",
+  "Can separating the market-wide move from each stock’s price change improve relative-return forecasts beyond simple momentum?":
+    "개별 종목의 단기 움직임에서 시장 전체의 움직임을 분리하면, 단순 모멘텀보다 상대수익률을 더 잘 예측할 수 있을까?",
+  "The study compared historical averages and ordinary momentum with SPY-adjusted momentum, rolling beta, residual momentum, and cross-stock relative strength. Ridge and LightGBM tested whether volatility, volume, and nonlinear feature interactions helped.":
+    "과거 평균과 일반 모멘텀을 기준으로 SPY 조정 모멘텀, 롤링 베타, 잔차 모멘텀, 종목 간 상대 강도를 비교했습니다. Ridge와 LightGBM으로 변동성, 거래량, 비선형 입력 변수 상호작용이 예측 개선에 도움이 되는지도 살폈습니다.",
+  "It also examined whether volatility forecasts could reduce portfolio risk after accounting for trading frequency and assumed costs.":
+    "변동성 예측을 자산 배분에 활용했을 때 매매 빈도와 비용을 고려해도 위험이 줄어드는지 검토했습니다.",
+  "Portfolio replay":
+    "포트폴리오 시뮬레이션",
+  "Rank IC measures agreement between predicted and observed ranks. Negative OOS R² means higher forecast error than the historical-mean baseline. Across both horizons, rank accuracy was 48.70–50.35%, near the 50% chance benchmark. The study found no reliable improvement from the beta, residual momentum, relative-strength, volatility, or volume features.":
+    "Rank IC는 예측 순위와 실제 순위가 얼마나 일치하는지 나타냅니다. OOS R²가 음수이면 과거 평균보다 예측 오차가 큽니다. 두 기간의 순위 정확도는 48.70~50.35%로 무작위 기준인 50%에 가까웠습니다. 베타, 잔차 모멘텀, 상대 강도, 변동성, 거래량 변수가 예측 성능을 안정적으로 개선한다는 근거는 확인되지 않았습니다.",
+  "Covariance minimum-variance allocation reduced realised variance in all three folds at the same target exposure. Returns and Sharpe rankings varied by fold. The risk reductions were observed in historical simulations with assumed costs. Future returns and actual execution savings remain unverified.":
+    "같은 목표 노출에서 공분산 기반 최소분산 배분은 세 구간 모두 실현분산을 줄였습니다. 수익률과 Sharpe 순위는 구간별로 달랐습니다. 위험 감소는 거래비용을 가정한 과거 시뮬레이션에서 관측된 결과입니다. 미래 수익 우위와 실제 체결 비용 절감은 검증되지 않았습니다.",
+  "One-way scenarios use 0, 5, 10, 20, or 50 bp. Account-level fees, venue-level matching, and realised execution costs remain unverified. The replay used historical exploratory data and did not establish an economic edge. See the":
+    "편도 비용을 0·5·10·20·50bp로 가정했습니다. 계좌별 수수료, 거래소별 주문 매칭, 실제 체결 비용은 검증되지 않았습니다. 과거 데이터를 탐색한 결과로 경제적 우위는 확인하지 못했습니다. 다음 평가에 대해서는",
+  "planned forward validation":
+    "향후 독립 검증 계획",
+  "for the next evaluation.":
+    "을 참고하세요.",
+  "December 2025":
+    "2025년 12월",
+  "SPY 5-minute trading prototype":
+    "SPY 5분봉 자동매매 프로젝트 시작",
+  "Collected market data through the Alpaca API, analysed SPY 5-minute bars, and built buy and sell rules using technical indicators.":
+    "Alpaca API로 시장 데이터를 수집하고 SPY 5분봉 가격을 분석했습니다. 기술적 지표를 활용해 매수·매도 규칙을 개발했습니다.",
+  "April–May 2026":
+    "2026년 4~5월",
+  "Machine-learning price forecasts":
+    "머신러닝 기반 주가 예측",
+  "Trained a Random Forest classifier using RSI, MACD, VWAP, and momentum. Applied time-series cross-validation and probability calibration, then connected the workflow to Alpaca Paper.":
+    "RSI, MACD, VWAP, 모멘텀을 입력으로 Random Forest 분류 모델을 학습했습니다. 시계열 교차 검증과 확률 보정을 적용하고 Alpaca 모의투자에 연결했습니다.",
+  "Second half of 2026":
+    "2026년 하반기",
+  "Expansion into the QuantCore platform":
+    "QuantCore 금융 분석 플랫폼으로 확장",
+  "Added multi-asset data collection, SEC filings and 13F analysis, a backtesting engine, portfolio management, and a financial research dashboard.":
+    "다종목 데이터 수집과 SEC 기업공시·13F 분석을 도입했습니다. 백테스트 엔진과 포트폴리오 관리 기능을 구축하고 금융 데이터 분석 대시보드를 개발했습니다.",
+  "Early December 2026":
+    "2026년 12월 초",
+  "Model research and validation framework":
+    "모델 연구 및 검증 체계 구축",
+  "Compared Ridge, Huber, LightGBM, XGBoost, and PyTorch in daily-bar research across 100 stocks. Added nested walk-forward validation, leakage controls, significance testing, portfolio accounting, and transaction-cost assumptions.":
+    "100개 종목 일봉에서 Ridge, Huber, LightGBM, XGBoost, PyTorch를 비교했습니다. 중첩 워크포워드 검증, 미래 정보 누출 방지, 통계적 유의성 검정, 포트폴리오 회계, 거래비용 가정을 도입했습니다.",
+  "See the validation workflow ↑":
+    "검증 절차 보기 ↑",
+  "Short-horizon forecasting":
+    "초단기 예측 연구",
+  "Evaluated 1-, 5-, 15-, 30-, and 60-minute horizons using the IEX snapshot. Experiments included cointegration, mean reversion, GARCH, and Triple Barrier labelling.":
+    "IEX 분봉으로 1·5·15·30·60분 예측을 평가했습니다. 공적분, 평균회귀, GARCH, Triple Barrier 라벨링을 실험했습니다.",
+  "9,071,691 out-of-sample prediction rows":
+    "표본 외 예측 결과 9,071,691행",
+  "Up to 63.8% lower SPY RV15 excess QLIKE loss":
+    "SPY 15분 실현분산 예측의 초과 QLIKE 손실 최대 63.8% 감소",
+  "Prediction rows pool models, symbols, horizons, and folds. The best historical fold compares GARCH with intraday seasonality after subtracting the QLIKE loss at the realised variance.":
+    "예측 행 수는 모델·종목·예측 기간·검증 구간을 합한 값입니다. 최대 개선율은 과거 한 구간에서 GARCH를 장중 계절성 기준과 비교한 값입니다. 두 손실에서 실제 실현분산을 예측값으로 사용했을 때의 QLIKE를 차감해 계산했습니다.",
+  "Mid-December 2026":
+    "2026년 12월 중순",
+  "Alternative financial data research":
+    "대체 금융 데이터 연구",
+  "Analysed financial statements, earnings, Form 4 insider transactions, 13F holdings, and the publication and revision history of macroeconomic releases.":
+    "재무제표와 기업 실적, Form 4 내부자 거래, 13F 기관 보유 내역, 거시경제 지표의 발표 시점과 수정 이력을 분석했습니다.",
+  "2,403 SEC Form 4 filings parsed":
+    "SEC Form 4 공시 2,403건 파싱",
+  "27–31× faster synthetic bootstrap benchmark":
+    "합성 부트스트랩 벤치마크 약 27~31배 가속",
+  "December 16, 2026":
+    "2026년 12월 16일",
+  "Market regimes and forecast uncertainty":
+    "시장 국면 및 예측 불확실성 분석",
+  "Compared HMM and Markov-switching regimes, regime-specific models, ensembles with dynamic weights, Conformal Prediction, and selective forecasts based on uncertainty.":
+    "HMM과 Markov-Switching을 활용한 국면별 모델, 동적 가중치를 적용한 앙상블, Conformal Prediction, 불확실성에 따른 선택적 예측을 비교했습니다.",
+  "See the forecast comparisons ↑":
+    "예측 결과 비교 보기 ↑",
+  "Portfolio risk and trading-cost research":
+    "위험 관리 및 거래비용 최적화",
+  "Tested volatility-based position sizing, partial rebalancing, no-trade bands, and cost penalties with covariance-based minimum-variance portfolios.":
+    "공분산 기반 최소분산 포트폴리오를 사용해 변동성 기반 투자 규모 조정, 부분 리밸런싱, No-trade band, 거래비용 페널티를 실험했습니다.",
+  "Up to 45.5% lower turnover with partial rebalancing":
+    "부분 리밸런싱에서 거래 회전율 최대 45.5% 감소",
+  "Up to 73% fewer trades with a no-trade band":
+    "No-trade band에서 거래 횟수 최대 73% 감소",
+  "These maxima come from different policy comparisons at an assumed 10 bp per side in historical replay.":
+    "두 최대 감소율은 편도 10bp를 가정한 과거 시뮬레이션에서 서로 다른 정책을 비교해 얻었습니다.",
+  "See the variance and risk results ↑":
+    "실현분산과 위험 결과 보기 ↑",
+  "Integrated validation and research archive":
+    "최종 통합 검증 및 연구 아카이브 구축",
+  "Consolidated the final":
+    "최종",
+  "V3 statistical comparisons":
+    "V3 통합 통계 비교",
+  "and preserved the code, results, and research records.":
+    "를 정리하고 코드, 결과, 연구 기록을 보존했습니다.",
+  "749 automated tests passed":
+    "자동화 테스트 749개 통과",
+  "21,973 research files archived · 8.77 GB":
+    "연구 파일 21,973개 보존 · 8.77GB",
+  "21,977 SHA-256 checks passed":
+    "SHA-256 무결성 검사 21,977건 통과",
+  "December 16–17, 2026":
+    "2026년 12월 16~17일",
+  "Real-time forecast and monitoring infrastructure":
+    "실시간 예측 및 운영 인프라 개발",
+  "Built an event-driven forecasting engine with reconnect and checkpoint recovery, model monitoring, and independent forward validation. A connection diagnostic verified Alpaca IEX WebSocket authentication and subscriptions.":
+    "이벤트 기반 예측 엔진을 구현하고 자동 재연결, 체크포인트 복구, 모델 모니터링, 독립적인 미래 데이터 검증 체계를 갖췄습니다. 연결 진단으로 Alpaca IEX WebSocket 인증과 구독을 확인했습니다.",
+  "766 automated tests passed":
+    "자동화 테스트 766개 통과",
+  "0.929 ms p95 forecast latency in simulation":
+    "합성 환경 예측 지연시간 p95 0.929ms",
+  "In progress":
+    "진행 중",
+  "Live market data validation":
+    "실시간 시장 데이터 검증",
+  "Live minute-bar ingestion and online forecast validation are pending. New automated trading is disabled.":
+    "실시간 분봉 수신과 온라인 예측 검증을 기다리고 있습니다. 신규 자동매매는 비활성화 상태입니다.",
+  "Planned":
+    "향후",
+  "Independent validation and new paper trading":
+    "독립 성능 검증 및 신규 모의투자",
+  "Run the registered 450-session confirmation study and evaluate whether the results support an economic edge.":
+    "사전 등록한 450거래 세션 확증 검증을 실시하고 경제적 우위가 있는지 평가합니다.",
+  "Live trading review":
+    "실거래 운영 검토",
+  "Decide whether to proceed after reviewing paper-trading results, execution quality, and risk controls.":
+    "모의투자 성과, 체결 품질, 위험 관리 검증을 마친 뒤 실거래 진행 여부를 결정합니다.",
 };

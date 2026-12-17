@@ -624,3 +624,218 @@
     transform: translateX(-50%);
   }
 }
+
+.quantcore-snapshot,
+.quantcore-hypothesis {
+  margin-block: 14px;
+}
+
+.quantcore-snapshot {
+  background: var(--qc-tint);
+}
+
+.quantcore-snapshot p {
+  margin-bottom: 18px;
+  font-size: 0.9rem;
+}
+
+.quantcore-snapshot-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin: 0;
+}
+
+.quantcore-snapshot-stats div {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  padding-top: 9px;
+  border-top: 1px solid var(--line);
+}
+
+.quantcore-snapshot-stats dt {
+  color: var(--muted);
+  font-size: 0.83rem;
+}
+
+.quantcore-snapshot-stats dd {
+  order: -1;
+  margin: 0;
+  color: var(--qc-teal);
+  font-size: clamp(1.14rem, 3.3vw, 1.95rem);
+  font-weight: 750;
+  font-variant-numeric: tabular-nums;
+}
+
+.quantcore-hypothesis .quantcore-question {
+  color: var(--ink);
+  font-size: clamp(1.05rem, 2vw, 1.35rem);
+  font-weight: 650;
+  line-height: 1.45;
+}
+
+.quantcore-section :is(p, article) a {
+  color: var(--accent-strong);
+  font-weight: 650;
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
+.quantcore-history {
+  --qc-history-date: 185px;
+  --qc-history-gap: 15px;
+  --qc-history-line: calc(var(--qc-history-date) + 15px);
+  --qc-history-dot: 28px;
+  display: grid;
+  gap: var(--qc-history-gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.quantcore-history > li {
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--qc-history-date) minmax(0, 1fr);
+  align-items: start;
+  column-gap: 34px;
+}
+
+.quantcore-history > li::before,
+.quantcore-history > li::after {
+  position: absolute;
+  top: var(--qc-history-dot);
+  left: var(--qc-history-line);
+  content: "";
+}
+
+.quantcore-history > li:not(:last-child)::before {
+  bottom: calc(-1 * (var(--qc-history-gap) + var(--qc-history-dot)));
+  border-left: 1px solid var(--line);
+}
+
+.quantcore-history > li::after {
+  width: 9px;
+  height: 9px;
+  border: 2px solid var(--surface);
+  border-radius: 50%;
+  background: var(--qc-teal);
+  box-shadow: 0 0 0 1px var(--qc-teal);
+  transform: translate(-50%, -50%);
+}
+
+.quantcore-history > .is-planned::after {
+  background: var(--surface);
+  box-shadow: 0 0 0 1px var(--muted);
+}
+
+.quantcore-history-date {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 4px 8px;
+  padding-top: 17px;
+  color: var(--ink);
+  text-align: right;
+  font-size: 0.86rem;
+  font-weight: 650;
+}
+
+.quantcore-history-date span {
+  flex-basis: 100%;
+  color: var(--muted);
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+
+.quantcore-history-date strong {
+  color: var(--qc-teal);
+}
+
+.quantcore-history .is-planned .quantcore-history-date strong {
+  color: var(--muted);
+}
+
+.quantcore-history .is-current .quantcore-card {
+  border-color: color-mix(in srgb, var(--qc-teal) 55%, var(--line));
+  background: var(--qc-tint);
+}
+
+.quantcore-history h3 {
+  margin-bottom: 6px;
+}
+
+.quantcore-history .quantcore-card p {
+  margin-bottom: 0;
+}
+
+.quantcore-history .quantcore-card > a {
+  display: inline-block;
+  margin-top: 9px;
+  font-size: 0.84rem;
+}
+
+.quantcore-history-metrics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 13px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.quantcore-history-metrics li {
+  padding: 4px 9px;
+  border-radius: 5px;
+  color: var(--qc-teal);
+  background: var(--qc-tint);
+  font-size: 0.79rem;
+  font-weight: 650;
+  overflow-wrap: anywhere;
+}
+
+.quantcore-history .quantcore-history-note {
+  margin-top: 8px;
+  font-size: 0.81rem;
+}
+
+#qc-integration-tests,
+#qc-planned-validation {
+  scroll-margin-top: 115px;
+}
+
+@media (max-width: 620px) {
+  .quantcore-history {
+    --qc-history-line: 5px;
+    --qc-history-dot: 11px;
+    --qc-history-gap: 19px;
+  }
+
+  .quantcore-history > li {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 5px;
+    padding-left: 23px;
+  }
+
+  .quantcore-history-date {
+    justify-content: flex-start;
+    padding-top: 0;
+    text-align: left;
+  }
+
+  .quantcore-history-date span {
+    flex-basis: auto;
+  }
+}
+
+@media (max-width: 400px) {
+  .quantcore-snapshot-stats {
+    gap: 9px;
+  }
+
+  .quantcore-snapshot-stats dt {
+    font-size: 0.75rem;
+  }
+}

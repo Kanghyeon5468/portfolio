@@ -63,6 +63,7 @@
             <a href="#qc-portfolio">Portfolio risk</a>
             <a href="#qc-validation">Validation</a>
             <a href="#qc-costs">Trading costs</a>
+            <a href="#qc-development">Development timeline</a>
           </nav>
 
           <div class="quantcore-findings">
@@ -117,18 +118,35 @@
 
           <section id="qc-models" class="quantcore-section" aria-labelledby="qc-models-title">
             <h2 id="qc-models-title">Data, targets &amp; models</h2>
+            <section class="quantcore-card quantcore-snapshot" aria-labelledby="qc-snapshot-title">
+              <h3 id="qc-snapshot-title">Historical IEX data coverage</h3>
+              <p>July 1, 2025 – November 24, 2026 · AAPL, MSFT, NVDA, TSLA, SPY</p>
+              <dl class="quantcore-snapshot-stats">
+                <div><dt>Raw 1-minute bars</dt><dd>698,235</dd></div>
+                <div><dt>Valid regular-session bars</dt><dd>683,312</dd></div>
+                <div><dt>Trading sessions</dt><dd>354</dd></div>
+              </dl>
+            </section>
             <div class="quantcore-grid">
               <article class="quantcore-card">
                 <h3>Market data</h3>
-                <p>Paper trading covers AAPL, MSFT, NVDA, TSLA, and SPY. Minute bars are checked against the regular-session calendar for duplicates and missing sessions. Daily open and close use the first open and last close, highs and lows use session extrema, and volumes are summed.</p>
+                <p>Minute bars are checked against the regular-session calendar for duplicates and missing sessions. The paper strategy aggregates them into daily bars for its moving-average signal. Daily open and close use the first open and last close, highs and lows use session extrema, and volumes are summed.</p>
                 <p>Availability timestamps and hashed manifests trace inputs and outputs. Split adjustments apply to signal prices. Order reference prices are stored separately. Required missing sessions stop processing.</p>
               </article>
               <article class="quantcore-card">
                 <h3>Intraday feature construction</h3>
-                <p>Cross-sectional research compares AAPL, MSFT, NVDA, and TSLA against SPY on common, valid timestamps and target windows. Incomplete windows are excluded. Features must be available by forecast time.</p>
+                <p>The intraday study uses SPY as the market benchmark for the four individual stocks and builds 15- and 60-minute targets from aligned minute bars. Incomplete windows are excluded. Features must be available by forecast time.</p>
                 <p>Inputs include 5-, 15-, and 60-minute momentum, volatility, time-of-day volume, volume acceleration, and strength relative to SPY. Separate daily equity experiments also use FRED macro series and Kenneth French factors.</p>
               </article>
             </div>
+
+            <article class="quantcore-card quantcore-hypothesis">
+              <h3>Research question</h3>
+              <p class="quantcore-question">Can separating the market-wide move from each stock’s price change improve relative-return forecasts beyond simple momentum?</p>
+              <p>The study compared historical averages and ordinary momentum with SPY-adjusted momentum, rolling beta, residual momentum, and cross-stock relative strength. Ridge and LightGBM tested whether volatility, volume, and nonlinear feature interactions helped.</p>
+              <p>It also examined whether volatility forecasts could reduce portfolio risk after accounting for trading frequency and assumed costs.</p>
+              <p><a href="#qc-forecasts">Forecast results</a> · <a href="#qc-portfolio">Portfolio replay</a></p>
+            </article>
 
             <details class="quantcore-disclosure">
               <summary>Research targets and feature formulas</summary>
@@ -193,7 +211,7 @@
                 <h3>SPY-relative returns</h3>
                 <div id="qc-rank-plot"></div>
                 <div id="qc-r2-plot"></div>
-                <figcaption>Rank IC measures agreement between predicted and observed ranks. Negative OOS R² means higher forecast error than the historical-mean baseline. Across both horizons, rank accuracy was 48.70–50.35%, near the 50% chance benchmark.</figcaption>
+                <figcaption>Rank IC measures agreement between predicted and observed ranks. Negative OOS R² means higher forecast error than the historical-mean baseline. Across both horizons, rank accuracy was 48.70–50.35%, near the 50% chance benchmark. The study found no reliable improvement from the beta, residual momentum, relative-strength, volatility, or volume features.</figcaption>
               </figure>
               <figure class="quantcore-card quantcore-plot">
                 <h3>Realised variance</h3>
@@ -217,7 +235,7 @@
 
           <section id="qc-portfolio" class="quantcore-section" aria-labelledby="qc-portfolio-title">
             <h2 id="qc-portfolio-title">Portfolio risk in historical replay</h2>
-            <p class="quantcore-intro">Covariance minimum-variance allocation reduced realised variance in all three folds at the same target exposure. Returns and Sharpe rankings varied by fold.</p>
+            <p class="quantcore-intro">Covariance minimum-variance allocation reduced realised variance in all three folds at the same target exposure. Returns and Sharpe rankings varied by fold. The risk reductions were observed in historical simulations with assumed costs. Future returns and actual execution savings remain unverified.</p>
             <div class="quantcore-portfolio-grid">
               <figure class="quantcore-card quantcore-plot">
                 <h3>Reduction in realised variance</h3>
@@ -229,7 +247,7 @@
                 <dl class="quantcore-specs">
                   <div><dt>Turnover</dt><dd><strong>11.7–16.6% lower</strong> than the covariance baseline.</dd></div>
                   <div><dt>Realised variance</dt><dd><strong>2.0–3.9% higher</strong> than that same baseline.</dd></div>
-                  <div><dt>Combined significance tests</dt><dd>Across <strong>2,844 tests</strong>, the lowest Holm-adjusted <var>p</var>-value was <strong>0.2844</strong>.</dd></div>
+                  <div id="qc-integration-tests"><dt>Combined significance tests</dt><dd>Across <strong>2,844 tests</strong>, the lowest Holm-adjusted <var>p</var>-value was <strong>0.2844</strong>.</dd></div>
                 </dl>
               </aside>
             </div>
@@ -256,9 +274,133 @@
               </article>
               <article class="quantcore-card">
                 <h3>Historical replay assumptions</h3>
-                <p>One-way scenarios use 0, 5, 10, 20, or 50 bp. Account-level fees, venue-level matching, and realised execution costs remain unverified. The replay used historical exploratory data and did not establish an economic edge. The registered 450-session forward SPY variance evaluation is pending.</p>
+                <p>One-way scenarios use 0, 5, 10, 20, or 50 bp. Account-level fees, venue-level matching, and realised execution costs remain unverified. The replay used historical exploratory data and did not establish an economic edge. See the <a href="#qc-planned-validation">planned forward validation</a> for the next evaluation.</p>
               </article>
             </div>
+          </section>
+
+          <section id="qc-development" class="quantcore-section" aria-labelledby="qc-development-title">
+            <h2 id="qc-development-title">Development timeline</h2>
+            <p class="quantcore-intro">From the first SPY trading prototype to QuantCore’s current research and planned validation.</p>
+            <ol class="quantcore-history" aria-label="QuantCore development milestones">
+              <li>
+                <div class="quantcore-history-date"><time datetime="2025-12">December 2025</time></div>
+                <article class="quantcore-card">
+                  <h3>SPY 5-minute trading prototype</h3>
+                  <p>Collected market data through the Alpaca API, analysed SPY 5-minute bars, and built buy and sell rules using technical indicators.</p>
+                </article>
+              </li>
+              <li>
+                <div class="quantcore-history-date">April–May 2026</div>
+                <article class="quantcore-card">
+                  <h3>Machine-learning price forecasts</h3>
+                  <p>Trained a Random Forest classifier using RSI, MACD, VWAP, and momentum. Applied time-series cross-validation and probability calibration, then connected the workflow to Alpaca Paper.</p>
+                </article>
+              </li>
+              <li>
+                <div class="quantcore-history-date">Second half of 2026</div>
+                <article class="quantcore-card">
+                  <h3>Expansion into the QuantCore platform</h3>
+                  <p>Added multi-asset data collection, SEC filings and 13F analysis, a backtesting engine, portfolio management, and a financial research dashboard.</p>
+                </article>
+              </li>
+              <li>
+                <div class="quantcore-history-date">Early December 2026 <span>V2 Phase 0–3</span></div>
+                <article class="quantcore-card">
+                  <h3>Model research and validation framework</h3>
+                  <p>Compared Ridge, Huber, LightGBM, XGBoost, and PyTorch in daily-bar research across 100 stocks. Added nested walk-forward validation, leakage controls, significance testing, portfolio accounting, and transaction-cost assumptions.</p>
+                  <a href="#qc-validation">See the validation workflow ↑</a>
+                </article>
+              </li>
+              <li>
+                <div class="quantcore-history-date">Early December 2026 <span>V2 Phase 4</span></div>
+                <article class="quantcore-card">
+                  <h3>Short-horizon forecasting</h3>
+                  <p>Evaluated 1-, 5-, 15-, 30-, and 60-minute horizons using the IEX snapshot. Experiments included cointegration, mean reversion, GARCH, and Triple Barrier labelling.</p>
+                  <ul class="quantcore-history-metrics">
+                    <li>9,071,691 out-of-sample prediction rows</li>
+                    <li>Up to 63.8% lower SPY RV15 excess QLIKE loss</li>
+                  </ul>
+                  <p class="quantcore-history-note">Prediction rows pool models, symbols, horizons, and folds. The best historical fold compares GARCH with intraday seasonality after subtracting the QLIKE loss at the realised variance.</p>
+                </article>
+              </li>
+              <li>
+                <div class="quantcore-history-date">Mid-December 2026 <span>V3 Q3</span></div>
+                <article class="quantcore-card">
+                  <h3>Alternative financial data research</h3>
+                  <p>Analysed financial statements, earnings, Form 4 insider transactions, 13F holdings, and the publication and revision history of macroeconomic releases.</p>
+                  <ul class="quantcore-history-metrics">
+                    <li>2,403 SEC Form 4 filings parsed</li>
+                    <li>27–31× faster synthetic bootstrap benchmark</li>
+                  </ul>
+                </article>
+              </li>
+              <li>
+                <div class="quantcore-history-date"><time datetime="2026-12-16">December 16, 2026</time> <span>V3</span></div>
+                <article class="quantcore-card">
+                  <h3>Market regimes and forecast uncertainty</h3>
+                  <p>Compared HMM and Markov-switching regimes, regime-specific models, ensembles with dynamic weights, Conformal Prediction, and selective forecasts based on uncertainty.</p>
+                  <a href="#qc-forecasts">See the forecast comparisons ↑</a>
+                </article>
+              </li>
+              <li>
+                <div class="quantcore-history-date"><time datetime="2026-12-16">December 16, 2026</time> <span>V3</span></div>
+                <article class="quantcore-card">
+                  <h3>Portfolio risk and trading-cost research</h3>
+                  <p>Tested volatility-based position sizing, partial rebalancing, no-trade bands, and cost penalties with covariance-based minimum-variance portfolios.</p>
+                  <ul class="quantcore-history-metrics">
+                    <li>Up to 45.5% lower turnover with partial rebalancing</li>
+                    <li>Up to 73% fewer trades with a no-trade band</li>
+                  </ul>
+                  <p class="quantcore-history-note">These maxima come from different policy comparisons at an assumed 10 bp per side in historical replay.</p>
+                  <a href="#qc-portfolio">See the variance and risk results ↑</a>
+                </article>
+              </li>
+              <li>
+                <div class="quantcore-history-date"><time datetime="2026-12-16">December 16, 2026</time> <span>V3</span></div>
+                <article class="quantcore-card">
+                  <h3>Integrated validation and research archive</h3>
+                  <p>Consolidated the final <a href="#qc-integration-tests">V3 statistical comparisons</a> and preserved the code, results, and research records.</p>
+                  <ul class="quantcore-history-metrics">
+                    <li>749 automated tests passed</li>
+                    <li>21,973 research files archived · 8.77 GB</li>
+                    <li>21,977 SHA-256 checks passed</li>
+                  </ul>
+                </article>
+              </li>
+              <li>
+                <div class="quantcore-history-date">December 16–17, 2026 <span>Q4</span></div>
+                <article class="quantcore-card">
+                  <h3>Real-time forecast and monitoring infrastructure</h3>
+                  <p>Built an event-driven forecasting engine with reconnect and checkpoint recovery, model monitoring, and independent forward validation. A connection diagnostic verified Alpaca IEX WebSocket authentication and subscriptions.</p>
+                  <ul class="quantcore-history-metrics">
+                    <li>766 automated tests passed</li>
+                    <li>0.929 ms p95 forecast latency in simulation</li>
+                  </ul>
+                </article>
+              </li>
+              <li class="is-current">
+                <div class="quantcore-history-date"><strong>In progress</strong></div>
+                <article class="quantcore-card">
+                  <h3>Live market data validation</h3>
+                  <p>Live minute-bar ingestion and online forecast validation are pending. New automated trading is disabled.</p>
+                </article>
+              </li>
+              <li class="is-planned" id="qc-planned-validation">
+                <div class="quantcore-history-date"><strong>Planned</strong> <span>Q5</span></div>
+                <article class="quantcore-card">
+                  <h3>Independent validation and new paper trading</h3>
+                  <p>Run the registered 450-session confirmation study and evaluate whether the results support an economic edge.</p>
+                </article>
+              </li>
+              <li class="is-planned">
+                <div class="quantcore-history-date"><strong>Planned</strong> <span>Q6</span></div>
+                <article class="quantcore-card">
+                  <h3>Live trading review</h3>
+                  <p>Decide whether to proceed after reviewing paper-trading results, execution quality, and risk controls.</p>
+                </article>
+              </li>
+            </ol>
           </section>
 
           <section class="quantcore-section" aria-labelledby="qc-dashboard-title">
