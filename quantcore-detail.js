@@ -1,4 +1,6 @@
 function renderQuantCoreCharts(report) {
+  const t = siteLanguage.translate;
+  let activeHorizon = 15;
   const relativeReturns = [
     { horizon: 15, model: "Historical mean", ic: -0.00493, r2: -0.13, accuracy: 49.65, baseline: true },
     { horizon: 15, model: "Ridge", ic: 0.00048, r2: -0.029, accuracy: 50.00 },
@@ -19,9 +21,9 @@ function renderQuantCoreCharts(report) {
   ];
 
   const risk = [
-    { name: "Fold 1", values: [59.2, 47.7] },
-    { name: "Fold 2", values: [45.3, 35.4] },
-    { name: "Fold 3", values: [48.1, 34.7] },
+    { index: 1, values: [59.2, 47.7] },
+    { index: 2, values: [45.3, 35.4] },
+    { index: 3, values: [48.1, 34.7] },
   ];
 
   function element(tag, className, text) {
@@ -78,27 +80,28 @@ function renderQuantCoreCharts(report) {
 
   const buttons = [...report.querySelectorAll("[data-horizon]")];
   function setHorizon(horizon) {
+    activeHorizon = horizon;
     buttons.forEach((button) => button.setAttribute("aria-pressed", String(Number(button.dataset.horizon) === horizon)));
     const returns = relativeReturns.filter((row) => row.horizon === horizon);
     renderPlot(report.querySelector("#qc-rank-plot"), {
-      title: `Rank IC · ${horizon} min`,
-      rows: returns.map(({ model, ic, baseline }) => ({ name: model, value: ic, tone: baseline ? "is-neutral" : "" })),
+      title: t("Rank IC · {minutes} min", { minutes: horizon }),
+      rows: returns.map(({ model, ic, baseline }) => ({ name: t(model), value: ic, tone: baseline ? "is-neutral" : "" })),
       ticks: [-0.03, -0.02, -0.01, 0, 0.01],
       reference: 0,
       format: (value) => signed(value, 5),
       formatTick: (value) => signed(value, value ? 2 : 0),
     });
     renderPlot(report.querySelector("#qc-r2-plot"), {
-      title: `OOS R² vs historical mean · ${horizon} min`,
-      rows: returns.filter((row) => !row.baseline).map(({ model, r2 }) => ({ name: model, value: r2, tone: "is-negative" })),
+      title: t("OOS R² vs historical mean · {minutes} min", { minutes: horizon }),
+      rows: returns.filter((row) => !row.baseline).map(({ model, r2 }) => ({ name: t(model), value: r2, tone: "is-negative" })),
       ticks: [-2, -1.5, -1, -0.5, 0],
       reference: 0,
       format: (value) => signed(value, 3, "%"),
       formatTick: (value) => signed(value, Number.isInteger(value) ? 0 : 1, "%"),
     });
     renderPlot(report.querySelector("#qc-qlike-plot"), {
-      title: `QLIKE · ${horizon} min · Lower is better`,
-      rows: variance.map(({ model, scores }) => ({ name: model, value: scores[horizon] }))
+      title: t("QLIKE · {minutes} min · Lower is better", { minutes: horizon }),
+      rows: variance.map(({ model, scores }) => ({ name: t(model), value: scores[horizon] }))
         .sort((first, second) => first.value - second.value),
       ticks: horizon === 15 ? [-11.1, -10.9, -10.7, -10.5, -10.3] : [-9.7, -9.5, -9.3, -9.1, -8.9],
       format: (value) => signed(value, 4),
@@ -109,27 +112,37 @@ function renderQuantCoreCharts(report) {
   buttons.forEach((button) => button.addEventListener("click", () => setHorizon(Number(button.dataset.horizon))));
   setHorizon(15);
 
-  const table = report.querySelector("#qc-metrics-table");
-  relativeReturns.forEach(({ horizon, model, ic, r2, accuracy, baseline }) => {
-    const row = element("tr");
-    const modelCell = element("th", null, model);
-    modelCell.scope = "row";
-    row.append(element("td", null, `${horizon} min`), modelCell, element("td", null, signed(ic, 5)),
-      element("td", null, signed(r2, baseline ? 2 : 3, baseline ? "%¹" : "%")),
-      element("td", null, `${accuracy.toFixed(2)}%`));
-    table.append(row);
-  });
+  function renderTableAndRisk() {
+    const table = report.querySelector("#qc-metrics-table");
+    const rows = relativeReturns.map(({ horizon, model, ic, r2, accuracy, baseline }) => {
+      const row = element("tr");
+      const modelCell = element("th", null, t(model));
+      modelCell.scope = "row";
+      row.append(element("td", null, t("{minutes} min", { minutes: horizon })),
+        modelCell, element("td", null, signed(ic, 5)),
+        element("td", null, signed(r2, baseline ? 2 : 3, baseline ? "%¹" : "%")),
+        element("td", null, `${accuracy.toFixed(2)}%`));
+      return row;
+    });
+    table.replaceChildren(...rows);
 
-  renderPlot(report.querySelector("#qc-risk-plot"), {
-    title: "Covariance minimum variance vs benchmarks",
-    rows: risk.flatMap(({ name, values }) => [
-      { name: `${name} · vs equal weight`, value: values[0] },
-      { name: `${name} · vs GARCH`, value: values[1], tone: "is-secondary" },
-    ]),
-    ticks: [0, 20, 40, 60, 70],
-    reference: 0,
-    bars: true,
-    format: (value) => `${value.toFixed(1)}%`,
-    formatTick: (value) => `${value}%`,
+    renderPlot(report.querySelector("#qc-risk-plot"), {
+      title: t("Covariance minimum variance vs benchmarks"),
+      rows: risk.flatMap(({ index, values }) => [
+        { name: t("Fold {index} · vs equal weight", { index }), value: values[0] },
+        { name: t("Fold {index} · vs GARCH", { index }), value: values[1], tone: "is-secondary" },
+      ]),
+      ticks: [0, 20, 40, 60, 70],
+      reference: 0,
+      bars: true,
+      format: (value) => `${value.toFixed(1)}%`,
+      formatTick: (value) => `${value}%`,
+    });
+  }
+
+  renderTableAndRisk();
+  document.addEventListener("site-language-change", () => {
+    setHorizon(activeHorizon);
+    renderTableAndRisk();
   });
 }

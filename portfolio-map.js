@@ -149,6 +149,7 @@ const mapCanvas = document.getElementById("portfolio-map-canvas");
 const context = mapCanvas?.getContext("2d");
 
 if (context) {
+  const t = siteLanguage.translate;
   const frame = mapCanvas.parentElement;
   const tooltip = document.getElementById("map-tooltip");
   const clusterList = document.getElementById("map-cluster-list");
@@ -223,16 +224,22 @@ if (context) {
     addPoint(milestone.type, milestone.name, milestone.description, projectsById.get(milestone.target));
   });
 
+  function pointName(point) {
+    return point.type === "repos"
+      ? t("{project} · repository", { project: point.project.name })
+      : t(point.name);
+  }
+
   function appendProjectLink(parent, project, label = project.name) {
     const link = document.createElement("a");
     link.className = "map-selection-link";
     link.href = `./project.html?project=${encodeURIComponent(project.id)}`;
-    link.textContent = `${label} →`;
+    link.textContent = `${t(label)} →`;
     parent.append(link);
   }
 
-  function selectPoint(point) {
-    if (point === selectedPoint) return;
+  function selectPoint(point, refresh = false) {
+    if (point === selectedPoint && !refresh) return;
     selectedPoint = point;
     selectionPanel.replaceChildren();
 
@@ -243,14 +250,16 @@ if (context) {
     selectionPanel.append(label, title, description);
 
     if (!point) {
-      label.textContent = "Map details";
-      title.textContent = "Select a point to explore";
-      description.textContent = "Project details and category connections appear here.";
+      label.textContent = t("Map details");
+      title.textContent = t("Select a point to explore");
+      description.textContent = t("Project details and category connections appear here.");
     } else if (point.type === "category") {
-      label.textContent = "Category";
-      title.textContent = point.name;
+      label.textContent = t("Category");
+      title.textContent = pointName(point);
       const related = projectDefinitions.filter((project) => project.categories.includes(point.name));
-      description.textContent = `${related.length} ${related.length === 1 ? "project" : "projects"}`;
+      description.textContent = t(related.length === 1 ? "{count} project" : "{count} projects", {
+        count: related.length,
+      });
       const list = document.createElement("ul");
       list.className = "map-related-projects";
       related.forEach((project) => {
@@ -259,7 +268,7 @@ if (context) {
         const otherCategories = project.categories.filter((category) => category !== point.name);
         if (otherCategories.length) {
           const categories = document.createElement("span");
-          categories.textContent = otherCategories.join(" · ");
+          categories.textContent = otherCategories.map((category) => t(category)).join(" · ");
           item.append(categories);
         }
         list.append(item);
@@ -267,10 +276,10 @@ if (context) {
       selectionPanel.append(list);
     } else {
       const { project } = point;
-      label.textContent = project.categories.join(" · ");
+      label.textContent = project.categories.map((category) => t(category)).join(" · ");
       title.textContent = point.type === "projects" || point.type === "repos"
-        ? point.name : `${point.name} · ${project.name}`;
-      description.textContent = point.description || project.description;
+        ? pointName(point) : `${pointName(point)} · ${project.name}`;
+      description.textContent = t(point.description || project.description);
       appendProjectLink(selectionPanel, project, "Open project");
       if (point.repoHref) {
         const repo = document.createElement("a");
@@ -278,12 +287,19 @@ if (context) {
         repo.href = point.repoHref;
         repo.target = "_blank";
         repo.rel = "noopener noreferrer";
-        repo.textContent = "Open repository ↗";
+        repo.textContent = t("Open repository ↗");
         selectionPanel.append(repo);
       }
     }
 
     drawMap();
+  }
+
+  function updateCount() {
+    countLabel.textContent = t("{visible} / {total} points visible", {
+      visible: visiblePoints.length,
+      total: points.length + clusterDefinitions.length,
+    });
   }
 
   function updateFilters() {
@@ -296,7 +312,7 @@ if (context) {
     if (!visiblePoints.includes(selectedPoint)) selectPoint(null);
     if (!visiblePoints.includes(keyboardPoint)) keyboardPoint = null;
     setHovered(null);
-    countLabel.textContent = `${visiblePoints.length} / ${points.length + clusterDefinitions.length} points visible`;
+    updateCount();
 
     typeButtons.forEach((button) => {
       const type = button.dataset.mapType;
@@ -451,7 +467,8 @@ if (context) {
 
     labels.forEach(({ point, x, y, radius }) => {
       if (x < 0 || x > width || y < 0 || y > height) return;
-      const labelWidth = context.measureText(point.name).width + 10;
+      const name = pointName(point);
+      const labelWidth = context.measureText(name).width + 10;
       const gap = radius + 6;
       const options = [
         [x + gap, y - 8], [x - gap - labelWidth, y - 8],
@@ -472,7 +489,7 @@ if (context) {
       context.fillRect(left, top, labelWidth, 16);
       context.globalAlpha = 1;
       context.fillStyle = point === active ? "#ffffff" : point.color;
-      context.fillText(point.name, left + 5, top + 8);
+      context.fillText(name, left + 5, top + 8);
     });
   }
 
@@ -505,7 +522,7 @@ if (context) {
     hoveredPoint = point;
     tooltip.hidden = !point;
     if (point) {
-      tooltip.textContent = point.name;
+      tooltip.textContent = pointName(point);
       tooltip.style.left = `${Math.max(4, Math.min(x + 12, width - tooltip.offsetWidth - 4))}px`;
       tooltip.style.top = `${Math.max(4, Math.min(y + 12, height - tooltip.offsetHeight - 4))}px`;
     }
@@ -636,6 +653,12 @@ if (context) {
     event.preventDefault();
     syncAnimation();
     drawMap();
+  });
+
+  document.addEventListener("site-language-change", () => {
+    if (hoveredPoint) tooltip.textContent = pointName(hoveredPoint);
+    updateCount();
+    selectPoint(selectedPoint, true);
   });
 
   updateFilters();

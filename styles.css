@@ -95,11 +95,12 @@ a {
 .header-right {
   display: flex;
   align-items: center;
-  gap: 20px;
+  gap: 8px;
   margin-left: auto;
 }
 
-.theme-toggle {
+.theme-toggle,
+.language-toggle {
   display: inline-grid;
   width: 34px;
   height: 34px;
@@ -114,12 +115,29 @@ a {
   transition: border-color 0.2s, color 0.2s, background 0.2s;
 }
 
-.theme-toggle:hover {
+.language-toggle {
+  font-size: 0.84rem;
+  font-weight: 750;
+}
+
+.language-toggle[hidden] {
+  display: none;
+}
+
+.language-toggle[aria-pressed="true"] {
+  color: var(--accent-strong);
+  border-color: var(--accent);
+}
+
+.theme-toggle:hover,
+.language-toggle:hover {
   border-color: var(--accent);
   color: var(--accent);
 }
 
 .location-time {
+  margin-left: 10px;
+  white-space: nowrap;
   font-size: 0.8rem;
   color: var(--muted);
   font-weight: 500;
@@ -1216,7 +1234,8 @@ p {
   }
 
   .location-time {
-    display: none;
+    margin-left: 4px;
+    font-size: 0.73rem;
   }
 
   .section,
@@ -1295,4 +1314,15 @@ p {
   .detail-thumb {
     min-height: 240px;
   }
+}
+
+:lang(ko) :is(h1, h2, h3, h4) {
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+:lang(ko) .hero h1 {
+  font-size: clamp(2rem, 4.45vw, 4.2rem);
+  letter-spacing: -0.032em;
+  word-spacing: normal;
 }

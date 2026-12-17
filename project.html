@@ -23,7 +23,8 @@
       </nav>
       <div class="header-right">
         <button class="theme-toggle" type="button" aria-label="Toggle dark mode" aria-pressed="false">◐</button>
-        <span class="location-time">Bristol · BST</span>
+        <button class="language-toggle" type="button" aria-label="Switch to Korean" aria-pressed="false" hidden>한</button>
+        <span class="location-time">Seoul · KST</span>
       </div>
     </header>
 
@@ -132,7 +133,7 @@
             <details class="quantcore-disclosure">
               <summary>Research targets and feature formulas</summary>
               <div class="quantcore-details-body">
-                <p>For a 15- or 60-minute horizon <var>h</var>, <var>ℓ</var> is the one-minute log return. Each target uses the subsequent <var>h</var> observations.</p>
+                <p>The horizon h is 15 or 60 minutes. Each target uses the next h one-minute log returns, denoted by ℓ.</p>
                 <dl class="quantcore-formulas">
                   <div><dt>Forward return</dt><dd><code>r = exp(Σ ℓ) − 1</code></dd></div>
                   <div><dt>SPY-relative return</dt><dd><code>y<sub>rel</sub> = r<sub>stock</sub> − r<sub>SPY</sub></code></dd></div>
@@ -271,6 +272,8 @@
       </template>
     </main>
 
+    <script src="./language-ko.js"></script>
+    <script src="./language.js"></script>
     <script src="./quantcore-detail.js"></script>
     <script src="./project-detail.js"></script>
     <script src="./theme.js"></script>
