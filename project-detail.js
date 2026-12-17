@@ -131,60 +131,55 @@ const projects = {
     ],
   },
   "ml-trading": {
-    title: "ML Trading",
-    category: "Quant / Machine Learning",
+    title: "ML Trading · QuantCore",
+    category: "Quant Research / Machine Learning",
     thumb: "ml-trading",
     summary:
-      "A SPY 5-minute trading system that combines intraday market data with inflation, breakeven, FX, and USD-strength macro features.",
-    links: [
-      { label: "Local README", href: "../quant/spy-5m-gbdt-trader/README.md" },
-    ],
-    stack: [
-      "Python",
-      "pandas",
-      "GBDT",
-      "Alpaca",
-      "FRED",
-      "Inflation Data",
-      "FX Rates",
-      "Backtesting",
-      "machine learning"
-    ],
+      "A quantitative research platform for forecasting intraday equity returns and volatility, evaluating models on unseen market data, and testing strategies in simulation.",
+    links: [],
+    stack: ["Python", "pandas", "LightGBM", "Ridge regression", "Alpaca IEX", "FRED", "FastAPI", "Next.js"],
     overview: [
-      "This project separates the trading workflow into training, live execution, and daily dataset maintenance.",
-      "The dataset uses Alpaca 5-minute OHLCV bars for SPY, QQQ, IWM, VXX, TLT, and GLD, then adds technical, volume, VWAP, opening-range, and cross-asset features.",
-      "Macro features come from FRED, including CPI, core CPI, 5-year and 10-year breakeven inflation, and major currency exchange rates such as EUR/USD, USD/JPY, GBP/USD, USD/CAD, USD/CHF, USD/CNY, AUD/USD, USD/KRW, and USD/MXN.",
-      "The system derives FX returns, z-scores, inflation changes, and a USD-strength composite so the model can learn from broader macro and currency conditions.",
-      "The training script trains separate up/down GBDT models, selects useful features, searches trading thresholds, and saves a reusable model bundle.",
-      "The live trader loads that bundle and can run as a dry run or submit Alpaca paper-trading orders on a 5-minute rebalance cycle.",
-    ],
-    highlights: [
-      "Combines intraday equity/ETF data with inflation and global FX signals.",
-      "Uses CPI, core CPI, breakeven inflation, currency returns, FX z-scores, and USD-strength features.",
-      "Clear separation between research, live trading, and daily data updates.",
-      "Supports full dataset rebuilds and incremental after-market updates.",
-      "Designed so intraday trading does not retrain unexpectedly during a session.",
-    ],
-    media: [
-      {
-        src: "./assets/projects/output.png",
-        label: "Live trading vs buy and hold return chart",
-        type: "image/png",
-      },
+      "QuantCore connects market-data ingestion, feature engineering, model evaluation, and portfolio research in Python notebooks and a web dashboard.",
+      "Intraday experiments use Alpaca IEX data for AAPL, MSFT, NVDA, and TSLA, with SPY as a reference. The daily equity research also incorporates macro series from FRED and Kenneth French factor data.",
+      "The platform supports historical backtests, a synthetic-data demo, and simulated orders through Alpaca Paper.",
     ],
     content: [
       {
+        type: "heading",
+        text: "Forecasting returns and volatility",
+      },
+      {
         type: "text",
-        text: "The model combines intraday equity and ETF signals with inflation and global FX features to capture both market microstructure and broader macro conditions.",
+        text: "I evaluated 15- and 60-minute return forecasts, SPY-relative returns, and realised variance using chronological out-of-sample folds. The experiments compared models such as Ridge regression and LightGBM with baseline forecasts and tested whether market regimes or selective predictions improved results.",
+      },
+      {
+        type: "heading",
+        text: "What held up out of sample",
+      },
+      {
+        type: "text",
+        text: "In the December 2026 regime study, 9 of 120 pre-specified comparisons met the improvement criteria, all for regime-conditioned Ridge forecasts of realised variance. The corresponding return, SPY-relative return, and direction forecasts fell below the study’s improvement criteria.",
+      },
+      {
+        type: "heading",
+        text: "From forecasts to simulated execution",
+      },
+      {
+        type: "text",
+        text: "The backtests separate the signal date from the assumed fill at the next regular-session open and track how trading costs affect the result. A separate Alpaca Paper workflow records simulated orders and fills for comparison with the backtest assumptions.",
+      },
+      {
+        type: "heading",
+        text: "Research dashboard",
+      },
+      {
+        type: "text",
+        text: "The dashboard brings market data, backtests, portfolio risk, and research tools together. The preview below shows the synthetic demo workspace.",
       },
       {
         type: "image",
-        src: "./assets/projects/output.png",
-        alt: "Live trading vs buy and hold return chart",
-      },
-      {
-        type: "text",
-        text: "The plotted comparison uses the gathered dataset period and compares SPY buy-and-hold returns against the live-trading logic without trading fees.",
+        src: "./assets/projects/quantcore-dashboard.jpg",
+        alt: "QuantCore demo dashboard with market charts and synthetic sample data",
       },
     ],
   },
@@ -279,15 +274,15 @@ const projects = {
     category: "Robotics Control",
     thumb: "robot-arm",
     summary:
-      "A calibration-friendly robot arm control stack with Arduino firmware, Python serial tooling, and named primitives.",
+      "A calibration-friendly robot arm control stack with Arduino firmware, Python serial tooling, and YOLO object detection.",
     links: [
       { label: "GitHub", href: "https://github.com/Kanghyeon5468/robot-arm-agent" },
     ],
-    stack: ["Python", "Arduino", "Serial Control", "Calibration", "Robotics"],
+    stack: ["Python", "Arduino", "Serial Control", "Calibration", "Robotics", "YOLO"],
     overview: [
       "The robot primitives folder is a first step toward a safer, calibration-friendly control stack for a physical robot arm.",
       "It includes Arduino firmware for serial control with joint limits and Python tools for sending commands and running named primitives.",
-      "The documentation is structured around discovering safe angles and useful real-world poses.",
+      "A webcam and YOLO detector provide annotated video and one-shot object detections, alongside calibration tools for setting joint limits and useful poses.",
     ],
     highlights: [
       "Includes firmware, serial client code, primitive definitions, and CLI tooling.",

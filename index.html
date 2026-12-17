@@ -15,9 +15,9 @@
       <nav class="header-nav">
         <a class="brand" href="#top" aria-label="Go to home">daniel</a>
         <ul class="nav-links">
+          <li><a href="#map">map</a></li>
           <li><a href="#ongoing">ongoing</a></li>
           <li><a href="#projects">projects</a></li>
-          <li><a href="#map">map</a></li>
           <li><a href="#experience">experience</a></li>
           <li><a href="#education">education</a></li>
           <li><a href="#contact">contact</a></li>
@@ -30,64 +30,97 @@
     </header>
 
     <main id="top">
-      <section class="hero">
+      <section class="hero" aria-labelledby="hero-title">
         <div class="hero-content">
-          <div class="section-number">01 · hi, i'm</div>
-          <h1>Daniel<span class="accent-dot">·</span> <span class="hero-subtitle">Builder<span class="accent-dot">·</span></span> Engineer<span class="accent-dot">·</span></h1>
-          
+          <p class="eyebrow">Daniel · Bristol, UK</p>
+          <h1 id="hero-title">Building with AI,<br />code &amp; hardware<span class="accent-dot">.</span></h1>
           <p class="hero-description">
-            I build applied AI systems, robotics, and data solutions. Currently exploring machine learning, 
-            quantitative finance, VR interaction, distributed systems, and cloud applications. 
-            I'm passionate about turning complex problems into working prototypes and optimized solutions.
-            Always learning, always building, always shipping.
+            I build machine learning systems, robotics prototypes, and apps. Recent work ranges
+            from market forecasting and robot control to a revision app for university students.
           </p>
-          
           <div class="hero-actions">
-            <a href="#projects" class="button primary">↓ projects</a>
-            <a href="#contact" class="button secondary">contact</a>
-          </div>
-
-          <div class="quick-info">
-            <div class="info-block">
-              <p class="info-label">bristol</p>
-              <p class="info-value">Bristol · UK</p>
-            </div>
-            <div class="info-block">
-              <p class="info-label">Stack</p>
-              <p class="info-value">Python, TypeScript, Go, C++</p>
-            </div>
-            <div class="info-block">
-              <p class="info-label">Focus</p>
-              <p class="info-value">AI systems · Robotics · Quant</p>
-            </div>
-            <div class="info-block">
-              <p class="info-label">Now</p>
-              <p class="info-value">Building deployable prototypes</p>
-            </div>
+            <a href="#map" class="button primary">Explore the project map <span aria-hidden="true">↓</span></a>
+            <a href="#contact" class="button secondary">Get in touch</a>
           </div>
         </div>
 
-        <div class="hero-gallery">
-          <img src="./assets/projects/image.png" alt="Project showcase" class="gallery-item">
-          <img src="./assets/projects/image copy.png" alt="Project showcase" class="gallery-item">
-          <img src="./assets/projects/game-of-life.png" alt="Project showcase" class="gallery-item">
-          <img src="./assets/projects/industrial.png" alt="Project showcase" class="gallery-item">
-          <img src="./assets/projects/vr.png" alt="Project showcase" class="gallery-item">
-          <img src="./assets/projects/robotic.png" alt="Project showcase" class="gallery-item">
+        <div class="hero-gallery" aria-label="Featured projects">
+          <a href="./project.html?project=ml-trading" class="hero-feature hero-feature-main">
+            <span class="project-thumb ml-trading" aria-hidden="true"></span>
+            <span class="hero-feature-caption">QuantCore <span aria-hidden="true">↗</span></span>
+          </a>
+          <a href="./project.html?project=lifo" class="hero-feature">
+            <span class="project-thumb lifo" aria-hidden="true"></span>
+            <span class="hero-feature-caption">Lifo <span aria-hidden="true">↗</span></span>
+          </a>
+          <a href="./project.html?project=robot-arm" class="hero-feature">
+            <span class="project-thumb robot-arm" aria-hidden="true"></span>
+            <span class="hero-feature-caption">Robot Arm <span aria-hidden="true">↗</span></span>
+          </a>
+        </div>
+      </section>
 
-          <img src="./assets/projects/veritas.png" alt="Project showcase" class="gallery-item">
-          <img src="./assets/projects/blackswan.png" alt="Project showcase" class="gallery-item">
-          <img src="./assets/projects/vr.png" alt="Project showcase" class="gallery-item">
-          
+      <section id="map" class="section map-section">
+        <div class="section-header">
+          <div class="map-eyebrow">Project relationships</div>
+          <h2>Explore the project map</h2>
+          <p>
+            A line between two categories means they share a project. Select any point to see its details.
+          </p>
+        </div>
 
+        <div class="map-type-filters" role="group" aria-label="Filter map by item type">
+          <button class="map-type-filter" type="button" data-map-type="all" aria-pressed="false">All</button>
+          <button class="map-type-filter" type="button" data-map-type="repos" aria-pressed="false">Repos</button>
+          <button class="map-type-filter is-active" type="button" data-map-type="projects" aria-pressed="true">Projects</button>
+          <button class="map-type-filter" type="button" data-map-type="achievements" aria-pressed="false">Achievements</button>
+          <button class="map-type-filter" type="button" data-map-type="experiences" aria-pressed="false">Experiences</button>
+          <button class="map-type-filter" type="button" data-map-type="timelines" aria-pressed="false">Timelines</button>
+          <button class="map-type-filter" type="button" data-map-type="techs" aria-pressed="false">Techs</button>
+        </div>
+
+        <div class="map-workspace">
+          <div class="map-canvas-frame">
+            <canvas
+              id="portfolio-map-canvas"
+              class="portfolio-map-canvas"
+              tabindex="0"
+              aria-label="Interactive 3D project map. Use arrow keys to select a point, Enter to move to its details link, plus and minus to zoom, and Home to reset."
+              aria-describedby="map-instructions"
+            ></canvas>
+            <div class="map-controls" role="group" aria-label="Map controls">
+              <button type="button" id="map-rotation" aria-pressed="true">Auto-rotate</button>
+              <button type="button" id="map-zoom-out" aria-label="Zoom out">−</button>
+              <button type="button" id="map-zoom-in" aria-label="Zoom in">+</button>
+            </div>
+            <div class="map-instructions" id="map-instructions">Drag to rotate · Select a point to inspect</div>
+            <div class="map-tooltip" id="map-tooltip" role="status" hidden></div>
+          </div>
+
+          <aside class="map-sidebar" aria-label="Map filters and selection">
+            <div class="map-selection" id="map-selection" aria-live="polite">
+              <span class="map-selection-label">Map details</span>
+              <strong>Select a point to explore</strong>
+              <p>Project details and category connections appear here.</p>
+            </div>
+            <div class="map-sidebar-heading">
+              <span>Categories</span>
+              <span id="map-cluster-total">0</span>
+            </div>
+            <div class="map-select-actions">
+              <button type="button" id="map-select-all">select all</button>
+              <button type="button" id="map-select-none">select none</button>
+            </div>
+            <div class="map-cluster-list" id="map-cluster-list"></div>
+            <div class="map-count" id="map-count" aria-live="polite"></div>
+          </aside>
         </div>
       </section>
 
       <section id="ongoing" class="section">
         <div class="section-header">
-          <div class="section-number">02 · ongoing projects</div>
-          <h2>Building tools for better learning.</h2>
-          <p>Projects in active development, with a closer look at what is being built and why.</p>
+          <div class="section-number">Ongoing</div>
+          <h2>Projects in active development</h2>
         </div>
 
         <article class="ongoing-card">
@@ -138,12 +171,33 @@
               </div>
             </article>
           </div>
-        </div>
+        </article>
+
+        <article class="ongoing-card">
+          <div class="ongoing-main">
+            <img
+              class="ongoing-preview"
+              src="./assets/projects/quantcore-dashboard.jpg"
+              alt="QuantCore research dashboard showing synthetic market data"
+              loading="lazy"
+            />
+            <div class="ongoing-project-copy">
+              <div class="live-badge">Active research · Quantitative trading</div>
+              <h3>QuantCore — a platform for testing market forecasts</h3>
+              <p>
+                I’m researching whether models can predict intraday returns and realised volatility
+                on unseen market data. QuantCore brings together walk-forward evaluation, cost-aware
+                backtesting, and simulated order tracking with Alpaca Paper.
+              </p>
+              <a class="button secondary" href="./project.html?project=ml-trading">Explore QuantCore</a>
+            </div>
+          </div>
+        </article>
       </section>
 
       <section id="projects" class="section">
         <div class="section-header">
-          <div class="section-number">03 · projects</div>
+          <div class="section-number">Projects</div>
           <h2>Selected work</h2>
           <p>A collection of AI systems, robotics, and software projects I've built.</p>
         </div>
@@ -221,19 +275,18 @@
           <article class="project-card">
             <div class="project-thumb ml-trading"></div>
             <div class="project-body">
-              <h3>ML Trading</h3>
+              <h3>ML Trading · QuantCore</h3>
               <p>
-                A SPY 5-minute trading system with separate workflows for data
-                updates, GBDT model training, policy selection, and Alpaca
-                paper-trading execution.
+                A quantitative research platform for forecasting intraday returns and volatility,
+                validating models on unseen market data, and testing strategies through cost-aware
+                backtests and Alpaca paper trading.
               </p>
               <ul class="tag-list" aria-label="Tech stack">
                 <li>Python</li>
                 <li>pandas</li>
-                <li>GBDT</li>
-                <li>Alpaca</li>
-                <li>Backtest</li>
-                <li>5m Data</li>
+                <li>LightGBM</li>
+                <li>Alpaca IEX</li>
+                <li>Walk-forward validation</li>
               </ul>
               <a
                 href="./project.html?project=ml-trading"
@@ -351,8 +404,8 @@
               <h3>Robot Arm</h3>
               <p>
                 A calibration-friendly robot arm control stack with Arduino
-                firmware, safe serial commands, Python primitives, and workflows
-                for tuning real joint limits and poses.
+                firmware, Python calibration tools, and YOLO object detection
+                through a webcam.
               </p>
               <ul class="tag-list" aria-label="Tech stack">
                 <li>Python</li>
@@ -360,6 +413,7 @@
                 <li>Robotics</li>
                 <li>Serial Control</li>
                 <li>Calibration</li>
+                <li>YOLO</li>
               </ul>
               <a
                 href="./project.html?project=robot-arm"
@@ -446,62 +500,9 @@
         </div>
       </section>
 
-      <section id="map" class="section map-section">
-        <div class="section-header">
-          <div class="map-eyebrow">04 · portfolio map</div>
-          <h2>Things I've built, mapped in 3D.</h2>
-          <p>
-            Explore projects, milestones, and the tools behind them. Nearby points share a project or
-            theme; this is a curated visual map, not a UMAP embedding.
-          </p>
-        </div>
-
-        <div class="map-type-filters" role="group" aria-label="Filter map by item type">
-          <button class="map-type-filter is-active" type="button" data-map-type="all" aria-pressed="true">All</button>
-          <button class="map-type-filter is-active" type="button" data-map-type="repos" aria-pressed="true">Repos</button>
-          <button class="map-type-filter is-active" type="button" data-map-type="projects" aria-pressed="true">Projects</button>
-          <button class="map-type-filter is-active" type="button" data-map-type="achievements" aria-pressed="true">Achievements</button>
-          <button class="map-type-filter is-active" type="button" data-map-type="experiences" aria-pressed="true">Experiences</button>
-          <button class="map-type-filter is-active" type="button" data-map-type="timelines" aria-pressed="true">Timelines</button>
-          <button class="map-type-filter is-active" type="button" data-map-type="techs" aria-pressed="true">Techs</button>
-        </div>
-
-        <div class="map-workspace">
-          <div class="map-canvas-frame">
-            <canvas
-              id="portfolio-map-canvas"
-              class="portfolio-map-canvas"
-              tabindex="0"
-              role="img"
-              aria-label="Interactive 3D-style map of portfolio projects and technologies. Drag to rotate and use the scroll wheel to zoom."
-            ></canvas>
-            <div class="map-instructions" aria-hidden="true">drag to rotate · scroll to zoom · hover to inspect · click to open</div>
-            <div class="map-tooltip" id="map-tooltip" role="status" hidden></div>
-          </div>
-
-          <aside class="map-sidebar" aria-label="Map filters and selection">
-            <div class="map-sidebar-heading">
-              <span>Clusters</span>
-              <span id="map-cluster-total">0</span>
-            </div>
-            <div class="map-select-actions">
-              <button type="button" id="map-select-all">select all</button>
-              <button type="button" id="map-select-none">select none</button>
-            </div>
-            <div class="map-cluster-list" id="map-cluster-list"></div>
-            <div class="map-count" id="map-count" aria-live="polite"></div>
-            <div class="map-selection" id="map-selection" aria-live="polite">
-              <span class="map-selection-label">Selected point</span>
-              <strong>Hover a point to explore</strong>
-              <p>Click a project or technology point to open its project details.</p>
-            </div>
-          </aside>
-        </div>
-      </section>
-
       <section id="experience" class="section">
         <div class="section-header">
-          <div class="section-number">05 · experience</div>
+          <div class="section-number">Experience</div>
           <h2>Work & projects</h2>
         </div>
         
@@ -532,14 +533,16 @@
 
       <section id="education" class="section">
         <div class="section-header">
-          <div class="section-number">06 · education</div>
+          <div class="section-number">Education</div>
           <h2>Learning & development</h2>
         </div>
         
         <div class="education-grid">
           <div class="education-item">
             <h3>Computer Science</h3>
-            <p class="education-detail">Focus: AI systems, distributed computing, robotics</p>
+            <p class="education-detail">
+              Focus areas include AI systems, distributed computing, robotics, quantitative trading, and quantum computing.
+            </p>
           </div>
           <div class="education-item">
             <h3>Skills</h3>
@@ -550,7 +553,7 @@
 
       <section id="contact" class="section contact-section">
         <div class="section-header">
-          <div class="section-number">07 · contact</div>
+          <div class="section-number">Contact</div>
           <h2>Let's work together</h2>
           <p>Interested in projects, collaborations, or discussing ideas?</p>
         </div>
@@ -561,6 +564,7 @@
         </div>
       </section>
     </main>
+    <script src="./landing.js"></script>
     <script src="./portfolio-map.js"></script>
     <script src="./theme.js"></script>
   </body>
