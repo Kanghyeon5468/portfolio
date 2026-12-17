@@ -1,0 +1,626 @@
+.detail-grid[hidden] {
+  display: none;
+}
+
+.quantcore {
+  --qc-teal: var(--accent-strong);
+  --qc-blue: #3159a0;
+  --qc-red: #ac4343;
+  --qc-tint: color-mix(in srgb, var(--qc-teal) 6%, var(--panel));
+  --qc-mono: "SFMono-Regular", Consolas, monospace;
+}
+
+:root[data-theme="dark"] .quantcore {
+  --qc-blue: #97b6ff;
+  --qc-red: #f28d90;
+}
+
+.quantcore-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 24px;
+  padding: 12px 0;
+  border-block: 1px solid var(--line);
+}
+
+.quantcore-nav a,
+.quantcore-findings a {
+  color: var(--accent-strong);
+  font-size: 0.86rem;
+  font-weight: 700;
+}
+
+.quantcore-nav a:hover,
+.quantcore-findings a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.quantcore-findings {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-top: 24px;
+  padding: 10px 0;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--qc-tint);
+}
+
+.quantcore-findings article {
+  display: grid;
+  align-content: start;
+  grid-template-rows: auto 1fr auto;
+  padding: 16px clamp(16px, 3vw, 30px);
+}
+
+.quantcore-findings article + article {
+  border-inline-start: 1px solid var(--line);
+}
+
+.quantcore-findings strong {
+  color: var(--qc-teal);
+  font-size: clamp(1.65rem, 3.55vw, 2.65rem);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.055em;
+  line-height: 1.2;
+}
+
+.quantcore p,
+.quantcore figcaption,
+.quantcore dd {
+  color: var(--muted);
+}
+
+.quantcore-findings p {
+  margin: 9px 0 12px;
+  font-size: 0.88rem;
+}
+
+.quantcore-section {
+  margin-top: clamp(48px, 6vw, 82px);
+  scroll-margin-top: 115px;
+}
+
+.quantcore-section h2 {
+  margin-bottom: 18px;
+  font-size: clamp(1.55rem, 3.3vw, 2.4rem);
+  letter-spacing: -0.04em;
+}
+
+.quantcore-section h3 {
+  margin: 0 0 12px;
+  font-size: 1.06rem;
+  line-height: 1.35;
+}
+
+.quantcore-section p {
+  margin-top: 0;
+}
+
+.quantcore-intro {
+  max-width: 74ch;
+  margin-bottom: 20px;
+}
+
+.quantcore-card,
+.quantcore-path,
+.quantcore-disclosure {
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--panel);
+}
+
+.quantcore-card,
+.quantcore-path {
+  padding: clamp(16px, 2.4vw, 26px);
+}
+
+.quantcore-card p:last-child,
+.quantcore-details-body p:last-child {
+  margin-bottom: 0;
+}
+
+.quantcore-grid,
+.quantcore-portfolio-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.quantcore-portfolio-grid {
+  grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
+}
+
+.quantcore-architecture {
+  margin: 0;
+  padding: clamp(14px, 3vw, 32px);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--qc-tint);
+}
+
+.quantcore-source {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  margin: 0 auto 34px;
+  padding: 16px;
+  border: 1px solid color-mix(in srgb, var(--qc-teal) 42%, var(--line));
+  border-radius: 8px;
+  background: var(--panel);
+  text-align: center;
+}
+
+.quantcore-source::after {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  height: 18px;
+  border-left: 1px solid var(--qc-teal);
+  content: "";
+}
+
+.quantcore-source span,
+.quantcore-flow span,
+.quantcore-timeline span {
+  color: var(--muted);
+  font-size: 0.86rem;
+}
+
+.quantcore-branches {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.quantcore-branches::before {
+  position: absolute;
+  top: -17px;
+  left: 25%;
+  right: 25%;
+  height: 17px;
+  border: 1px solid var(--qc-teal);
+  border-bottom: 0;
+  content: "";
+}
+
+.quantcore-path h3 {
+  color: var(--qc-teal);
+}
+
+.quantcore-path:nth-child(2) h3 {
+  color: var(--qc-blue);
+}
+
+.quantcore-flow,
+.quantcore-timeline {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.quantcore-flow {
+  gap: 18px;
+}
+
+.quantcore-flow li,
+.quantcore-timeline li {
+  position: relative;
+  display: grid;
+  align-content: start;
+  gap: 4px;
+  padding: 11px 14px;
+  border-radius: 6px;
+  background: var(--surface);
+}
+
+.quantcore-flow li:not(:last-child)::after {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  color: var(--muted);
+  content: "↓";
+  font-size: 0.82rem;
+  line-height: 18px;
+}
+
+.quantcore figcaption {
+  margin-top: 16px;
+  font-size: 0.84rem;
+  line-height: 1.55;
+}
+
+.quantcore-stack {
+  margin-top: 16px;
+}
+
+.quantcore-disclosure {
+  margin-top: 12px;
+}
+
+.quantcore-disclosure summary {
+  padding: 14px clamp(14px, 2.5vw, 24px);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.quantcore-disclosure summary::marker {
+  color: var(--qc-teal);
+}
+
+.quantcore-details-body {
+  padding: 12px clamp(14px, 2.5vw, 24px) 20px;
+  border-top: 1px solid var(--line);
+  font-size: 0.92rem;
+}
+
+.quantcore-formulas,
+.quantcore-specs {
+  display: grid;
+  margin: 0 0 14px;
+  gap: 12px;
+}
+
+.quantcore-formulas {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.quantcore-formulas > div,
+.quantcore-weights li {
+  padding: 10px 12px;
+  border-radius: 6px;
+  background: var(--surface);
+}
+
+.quantcore-formulas dt,
+.quantcore-specs dt {
+  font-weight: 700;
+}
+
+.quantcore-formulas dd,
+.quantcore-specs dd {
+  margin: 3px 0 0;
+}
+
+.quantcore-formulas code,
+.quantcore-details-body code {
+  color: var(--ink);
+  font-family: var(--qc-mono);
+}
+
+.quantcore-weights {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  margin: 0 0 14px;
+  padding: 0;
+  list-style: none;
+}
+
+.quantcore-weights strong {
+  display: block;
+  color: var(--qc-teal);
+}
+
+.quantcore-section-heading {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: end;
+  gap: 14px;
+  margin-bottom: 20px;
+}
+
+.quantcore-section-heading h2 {
+  margin-bottom: 8px;
+}
+
+.quantcore-section-heading p {
+  margin-bottom: 0;
+}
+
+.quantcore-toggle {
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel);
+}
+
+.quantcore-toggle button {
+  min-height: 38px;
+  padding: 4px 14px;
+  border: 1px solid transparent;
+  border-radius: 5px;
+  color: var(--ink);
+  background: transparent;
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.quantcore-toggle button[aria-pressed="true"] {
+  color: var(--qc-teal);
+  border-color: var(--line);
+  background: var(--qc-tint);
+}
+
+.quantcore-plot {
+  --qc-label-width: minmax(90px, 0.65fr);
+  --qc-value-width: 8ch;
+  margin: 0;
+}
+
+.quantcore-portfolio-grid .quantcore-plot {
+  --qc-label-width: minmax(126px, 0.85fr);
+  --qc-value-width: 6ch;
+}
+
+.quantcore-metric-heading {
+  margin: 20px 0 9px;
+  color: var(--muted);
+  font-size: 0.84rem;
+  line-height: 1.4;
+}
+
+.quantcore-plot h3 + div .quantcore-metric-heading {
+  margin-top: 0;
+}
+
+.quantcore-chart {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.quantcore-chart-row {
+  display: grid;
+  grid-template-columns: var(--qc-label-width) minmax(0, 1fr) var(--qc-value-width);
+  align-items: center;
+  gap: 10px;
+  min-height: 31px;
+  font-size: 0.8rem;
+}
+
+.quantcore-chart-value,
+.quantcore-chart-axis {
+  font-family: var(--qc-mono);
+  text-align: right;
+}
+
+.quantcore-chart-track {
+  position: relative;
+  height: 100%;
+  min-height: 23px;
+  background: linear-gradient(var(--line), var(--line)) center / 100% 1px no-repeat;
+}
+
+.quantcore-tick {
+  position: absolute;
+  inset-block: 0;
+  border-inline-start: 1px solid var(--line);
+}
+
+.quantcore-tick.is-reference {
+  border-color: var(--muted);
+}
+
+.quantcore-dot,
+.quantcore-bar {
+  position: absolute;
+  top: 50%;
+  background: var(--qc-teal);
+}
+
+.quantcore-dot {
+  width: 9px;
+  height: 9px;
+  border: 1px solid var(--panel);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.quantcore-bar {
+  left: 0;
+  height: 9px;
+  border-radius: 0 3px 3px 0;
+  transform: translateY(-50%);
+}
+
+.quantcore-dot.is-neutral { background: var(--muted); }
+.quantcore-dot.is-negative { background: var(--qc-red); }
+.quantcore-bar.is-secondary { background: var(--qc-blue); }
+
+.quantcore-chart-axis {
+  min-height: 24px;
+  color: var(--muted);
+  font-size: 0.67rem;
+}
+
+.quantcore-axis-labels {
+  position: relative;
+  grid-column: 2;
+  height: 1.1em;
+}
+
+.quantcore-axis-labels span {
+  position: absolute;
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+
+.quantcore-axis-labels span:first-child { transform: none; }
+.quantcore-axis-labels span:last-child { transform: translateX(-100%); }
+
+.quantcore-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 12px;
+  font-size: 0.86rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.quantcore-table caption {
+  padding-bottom: 8px;
+  text-align: left;
+  font-weight: 700;
+}
+
+.quantcore-table :is(th, td) {
+  padding: 7px 5px;
+  border-bottom: 1px solid var(--line);
+  text-align: right;
+}
+
+.quantcore-table :is(th, td):nth-child(-n + 2) {
+  text-align: left;
+}
+
+.quantcore-tradeoffs .quantcore-specs {
+  gap: 16px;
+  margin: 0;
+}
+
+.quantcore-tradeoffs strong {
+  color: var(--ink);
+}
+
+.quantcore-timeline {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 22px;
+  margin-bottom: 16px;
+}
+
+.quantcore-timeline li {
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--qc-teal);
+  background: var(--panel);
+}
+
+.quantcore-timeline li:not(:last-child)::after {
+  position: absolute;
+  left: calc(100% + 4px);
+  top: 45%;
+  color: var(--muted);
+  content: "→";
+}
+
+.quantcore-dashboard figcaption {
+  margin: 0;
+  padding: 12px 16px;
+  background: var(--panel);
+}
+
+@media (max-width: 820px) {
+  .quantcore-grid,
+  .quantcore-portfolio-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .quantcore-timeline {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .quantcore-timeline li:not(:last-child)::after {
+    left: 50%;
+    top: 100%;
+    content: "↓";
+  }
+}
+
+@media (max-width: 520px) {
+  .quantcore-nav {
+    gap: 8px 15px;
+  }
+
+  .quantcore-findings,
+  .quantcore-branches {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .quantcore-findings article + article {
+    border-inline-start: 0;
+    border-top: 1px solid var(--line);
+  }
+
+  .quantcore-branches {
+    gap: 18px;
+    padding-left: 16px;
+  }
+
+  .quantcore-path {
+    position: relative;
+  }
+
+  .quantcore-path::before {
+    position: absolute;
+    right: 100%;
+    top: 25px;
+    width: 13px;
+    border-top: 1px solid var(--qc-teal);
+    content: "";
+  }
+
+  .quantcore-branches::before {
+    left: 4px;
+    right: auto;
+    bottom: 25px;
+    height: auto;
+    border: 0;
+    border-left: 1px solid var(--qc-teal);
+  }
+
+  .quantcore-source {
+    margin-bottom: 18px;
+  }
+
+  .quantcore-source::after {
+    left: 4px;
+  }
+
+  .quantcore-weights {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .quantcore-chart-row {
+    gap: 7px;
+    font-size: 0.75rem;
+  }
+
+  .quantcore-chart-axis,
+  .quantcore-table {
+    font-size: 0.69rem;
+  }
+}
+
+@media (max-width: 400px) {
+  .quantcore-table {
+    table-layout: fixed;
+  }
+
+  .quantcore-table :is(th, td) {
+    padding-inline: 2px;
+  }
+
+  .quantcore-table thead th:first-child {
+    width: 17%;
+  }
+
+  .quantcore-table thead th:nth-child(2) {
+    width: 25%;
+  }
+
+  .quantcore-axis-labels span:nth-child(even):not(:last-child):not(.is-reference) {
+    display: none;
+  }
+
+  .quantcore-axis-labels span:last-child {
+    transform: translateX(-50%);
+  }
+}

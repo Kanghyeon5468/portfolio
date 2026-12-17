@@ -135,53 +135,9 @@ const projects = {
     category: "Quant Research / Machine Learning",
     thumb: "ml-trading",
     summary:
-      "A quantitative research platform for forecasting intraday equity returns and volatility, evaluating models on unseen market data, and testing strategies in simulation.",
+      "An equity research platform for testing intraday forecasts, evaluating portfolio risk, and tracking simulated orders in a separate paper-trading workflow.",
     links: [],
     stack: ["Python", "pandas", "LightGBM", "Ridge regression", "Alpaca IEX", "FRED", "FastAPI", "Next.js"],
-    overview: [
-      "QuantCore connects market-data ingestion, feature engineering, model evaluation, and portfolio research in Python notebooks and a web dashboard.",
-      "Intraday experiments use Alpaca IEX data for AAPL, MSFT, NVDA, and TSLA, with SPY as a reference. The daily equity research also incorporates macro series from FRED and Kenneth French factor data.",
-      "The platform supports historical backtests, a synthetic-data demo, and simulated orders through Alpaca Paper.",
-    ],
-    content: [
-      {
-        type: "heading",
-        text: "Forecasting returns and volatility",
-      },
-      {
-        type: "text",
-        text: "I evaluated 15- and 60-minute return forecasts, SPY-relative returns, and realised variance using chronological out-of-sample folds. The experiments compared models such as Ridge regression and LightGBM with baseline forecasts and tested whether market regimes or selective predictions improved results.",
-      },
-      {
-        type: "heading",
-        text: "What held up out of sample",
-      },
-      {
-        type: "text",
-        text: "In the December 2026 regime study, 9 of 120 pre-specified comparisons met the improvement criteria, all for regime-conditioned Ridge forecasts of realised variance. The corresponding return, SPY-relative return, and direction forecasts fell below the study’s improvement criteria.",
-      },
-      {
-        type: "heading",
-        text: "From forecasts to simulated execution",
-      },
-      {
-        type: "text",
-        text: "The backtests separate the signal date from the assumed fill at the next regular-session open and track how trading costs affect the result. A separate Alpaca Paper workflow records simulated orders and fills for comparison with the backtest assumptions.",
-      },
-      {
-        type: "heading",
-        text: "Research dashboard",
-      },
-      {
-        type: "text",
-        text: "The dashboard brings market data, backtests, portfolio risk, and research tools together. The preview below shows the synthetic demo workspace.",
-      },
-      {
-        type: "image",
-        src: "./assets/projects/quantcore-dashboard.jpg",
-        alt: "QuantCore demo dashboard with market charts and synthetic sample data",
-      },
-    ],
   },
   "portfolio-optimisation": {
     title: "Real-time Portfolio Optimisation",
@@ -439,7 +395,7 @@ project.links.forEach((link) => {
 });
 
 const overview = document.getElementById("project-overview");
-project.overview.forEach((text) => {
+(project.overview || []).forEach((text) => {
   const paragraph = document.createElement("p");
   paragraph.textContent = text;
   overview.append(paragraph);
@@ -518,4 +474,15 @@ function renderProjectContent() {
   });
 }
 
-renderProjectContent();
+if (project === projects["ml-trading"]) {
+  document.querySelector(".detail-grid").hidden = true;
+  const report = document.getElementById("quantcore-template");
+  report.after(report.content.cloneNode(true));
+  const quantcore = document.getElementById("quantcore-report");
+  stack.classList.add("quantcore-stack");
+  stack.setAttribute("aria-label", "Technology stack");
+  quantcore.querySelector(".quantcore-stack").replaceWith(stack);
+  renderQuantCoreCharts(quantcore);
+} else {
+  renderProjectContent();
+}

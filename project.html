@@ -6,6 +6,7 @@
     <title>Project Detail | Daniel</title>
     <meta name="description" content="Portfolio project detail page." />
     <link rel="stylesheet" href="./styles.css" />
+    <link rel="stylesheet" href="./quantcore-detail.css" />
   </head>
   <body>
     <header class="site-header">
@@ -52,8 +53,225 @@
 
         <article class="detail-panel project-content" id="project-content"></article>
       </section>
+      <template id="quantcore-template">
+        <div id="quantcore-report" class="quantcore">
+          <nav class="quantcore-nav" aria-label="QuantCore research sections">
+            <a href="#qc-system">System</a>
+            <a href="#qc-models">Data &amp; models</a>
+            <a href="#qc-forecasts">Forecast results</a>
+            <a href="#qc-portfolio">Portfolio risk</a>
+            <a href="#qc-validation">Validation</a>
+            <a href="#qc-costs">Trading costs</a>
+          </nav>
+
+          <div class="quantcore-findings">
+            <article>
+              <strong>0 of 18</strong>
+              <p>Pre-registered relative-return comparisons met the improvement criterion.</p>
+              <a href="#qc-forecasts">Forecast results ↓</a>
+            </article>
+            <article>
+              <strong>45.3–59.2%</strong>
+              <p>Lower realised variance than equal weight across three historical folds at an assumed 10 bp per side.</p>
+              <a href="#qc-portfolio">Portfolio risk ↓</a>
+            </article>
+            <article>
+              <strong>60-day</strong>
+              <p>Moving-average rule drives paper-trading signals. Research forecasts are evaluated separately.</p>
+              <a href="#qc-system">System architecture ↓</a>
+            </article>
+          </div>
+
+          <section id="qc-system" class="quantcore-section" aria-labelledby="qc-system-title">
+            <h2 id="qc-system-title">System architecture</h2>
+            <figure class="quantcore-architecture">
+              <div class="quantcore-source">
+                <strong>Collect, validate &amp; version data</strong>
+                <span>Alpaca IEX 1-minute OHLCV · XNYS trading calendar · Corporate actions · Hashed snapshots</span>
+              </div>
+              <div class="quantcore-branches">
+                <div class="quantcore-path">
+                  <h3>Research</h3>
+                  <ol class="quantcore-flow">
+                    <li><strong>Feature &amp; target construction</strong><span>Align minute bars and build 15- and 60-minute labels.</span></li>
+                    <li><strong>Walk-forward model comparison</strong><span>Fit and tune on historical data, then score held-out sessions.</span></li>
+                    <li><strong>Evaluation &amp; portfolio replay</strong><span>Compare forecasts, run statistical tests, and replay simulated portfolios.</span></li>
+                    <li><strong>Research outputs</strong><span>Save metrics, charts, and reproducible run manifests.</span></li>
+                  </ol>
+                </div>
+                <div class="quantcore-path">
+                  <h3>Paper trading</h3>
+                  <ol class="quantcore-flow">
+                    <li><strong>Daily Momentum signal</strong><span>Compare the split-adjusted close with the 60-day moving average.</span></li>
+                    <li><strong>Information-based sizing</strong><span>Adjust the position target using available financials, 13F holdings, news, and earnings.</span></li>
+                    <li><strong>Order checks &amp; execution</strong><span>Check budget, cash, risk limits, and duplicates before placing Alpaca Paper limit orders.</span></li>
+                    <li><strong>Paper ledger</strong><span>Journal orders, simulated fills, and net asset value (NAV).</span></li>
+                  </ol>
+                </div>
+              </div>
+              <figcaption>The C++ launcher calls the existing Python paper runner. The research realised-variance forecasts have no order-execution path.</figcaption>
+            </figure>
+            <div class="quantcore-stack"></div>
+          </section>
+
+          <section id="qc-models" class="quantcore-section" aria-labelledby="qc-models-title">
+            <h2 id="qc-models-title">Data, targets &amp; models</h2>
+            <div class="quantcore-grid">
+              <article class="quantcore-card">
+                <h3>Market data</h3>
+                <p>Paper trading covers AAPL, MSFT, NVDA, TSLA, and SPY. Minute bars are checked against the regular-session calendar for duplicates and missing sessions. Daily open and close use the first open and last close, highs and lows use session extrema, and volumes are summed.</p>
+                <p>Availability timestamps and hashed manifests trace inputs and outputs. Split adjustments apply to signal prices. Order reference prices are stored separately. Required missing sessions stop processing.</p>
+              </article>
+              <article class="quantcore-card">
+                <h3>Intraday feature construction</h3>
+                <p>Cross-sectional research compares AAPL, MSFT, NVDA, and TSLA against SPY on common, valid timestamps and target windows. Incomplete windows are excluded. Features must be available by forecast time.</p>
+                <p>Inputs include 5-, 15-, and 60-minute momentum, volatility, time-of-day volume, volume acceleration, and strength relative to SPY. Separate daily equity experiments also use FRED macro series and Kenneth French factors.</p>
+              </article>
+            </div>
+
+            <details class="quantcore-disclosure">
+              <summary>Research targets and feature formulas</summary>
+              <div class="quantcore-details-body">
+                <p>For a 15- or 60-minute horizon <var>h</var>, <var>ℓ</var> is the one-minute log return. Each target uses the subsequent <var>h</var> observations.</p>
+                <dl class="quantcore-formulas">
+                  <div><dt>Forward return</dt><dd><code>r = exp(Σ ℓ) − 1</code></dd></div>
+                  <div><dt>SPY-relative return</dt><dd><code>y<sub>rel</sub> = r<sub>stock</sub> − r<sub>SPY</sub></code></dd></div>
+                  <div><dt>Realised variance</dt><dd><code>RV = Σ ℓ<sup>2</sup></code></dd></div>
+                  <div><dt>Beta-adjusted momentum</dt><dd><code>r<sub>stock</sub> − βr<sub>SPY</sub></code></dd></div>
+                </dl>
+                <p>The optional residual momentum feature uses β = Cov(stock, SPY) / Var(SPY), estimated from the previous 60 synchronised one-minute returns.</p>
+              </div>
+            </details>
+
+            <details class="quantcore-disclosure">
+              <summary>Research models and hyperparameters</summary>
+              <div class="quantcore-details-body">
+                <dl class="quantcore-specs">
+                  <div><dt>Baselines</dt><dd>Historical mean and simple Momentum.</dd></div>
+                  <div><dt>Ridge</dt><dd>Minimises squared residuals plus α‖β‖². The cross-sectional model uses α = 10 with training-only scaling. Interaction Ridge adds pairwise second-order terms and uses α = 100.</dd></div>
+                  <div><dt>LightGBM</dt><dd>100 trees, learning rate 0.04, depth 3, 7 leaves, at least 64 samples per child, and L2 regularisation of 5.</dd></div>
+                  <div><dt>Variance models</dt><dd>Ridge, LightGBM, GARCH, HAR, and EWMA. HMM and Markov switching condition forecasts on filtered regime probabilities available at forecast time.</dd></div>
+                  <div><dt>Historical allocation</dt><dd>Minimum-variance allocation minimises <code>w<sup>T</sup>Σw</code> under long-only, exposure, cash, and per-position limits. Cost and turnover settings are selected on past folds.</dd></div>
+                </dl>
+              </div>
+            </details>
+
+            <details class="quantcore-disclosure">
+              <summary>Paper signal and allocation policy</summary>
+              <div class="quantcore-details-body">
+                <p>The 60-day SMA averages the latest 60 split-adjusted signal closes. When the close exceeds the SMA, the base target is 95% of that asset’s slot. Otherwise the target is zero.</p>
+                <ul class="quantcore-weights" aria-label="Allocation information weights">
+                  <li>Financials <strong>45%</strong></li>
+                  <li>Institutional holdings <strong>20%</strong></li>
+                  <li>News <strong>25%</strong></li>
+                  <li>Earnings <strong>10%</strong></li>
+                </ul>
+                <dl class="quantcore-formulas">
+                  <div><dt>Information score</dt><dd><code>s = Σ(a<sub>k</sub>s<sub>k</sub>) / Σa<sub>k</sub></code></dd></div>
+                  <div><dt>Sizing multiplier</dt><dd><code>clip(0.75 + 0.25s, 0.5, 1)</code></dd></div>
+                </dl>
+                <p>Only timely, valid inputs enter the weighted average. Inputs include revenue growth, ROE, operating margin, changes between public 13F filings, verified analysis of the last 48 hours of news, and the latest available earnings material. The score is a sizing heuristic.</p>
+              </div>
+            </details>
+          </section>
+
+          <section id="qc-forecasts" class="quantcore-section" aria-labelledby="qc-forecasts-title">
+            <div class="quantcore-section-heading">
+              <div>
+                <h2 id="qc-forecasts-title">Out-of-sample forecast results</h2>
+                <p>Three chronological folds. Switch the forecast horizon to compare models.</p>
+              </div>
+              <div class="quantcore-toggle" role="group" aria-label="Forecast horizon">
+                <button type="button" data-horizon="15" aria-pressed="true">15 min</button>
+                <button type="button" data-horizon="60" aria-pressed="false">60 min</button>
+              </div>
+            </div>
+
+            <div class="quantcore-grid" id="qc-forecast-charts" aria-live="polite">
+              <figure class="quantcore-card quantcore-plot">
+                <h3>SPY-relative returns</h3>
+                <div id="qc-rank-plot"></div>
+                <div id="qc-r2-plot"></div>
+                <figcaption>Rank IC measures agreement between predicted and observed ranks. Negative OOS R² means higher forecast error than the historical-mean baseline. Across both horizons, rank accuracy was 48.70–50.35%, near the 50% chance benchmark.</figcaption>
+              </figure>
+              <figure class="quantcore-card quantcore-plot">
+                <h3>Realised variance</h3>
+                <div id="qc-qlike-plot"></div>
+                <figcaption>Lower QLIKE is better on the same evaluation rows. In the separate regime study, 9 of 120 comparisons met the improvement criterion, all for realised-variance forecasts from regime-conditioned Ridge. In the ensemble study, no ensemble cleared the pre-registered multiple-testing criterion.</figcaption>
+              </figure>
+            </div>
+
+            <details class="quantcore-disclosure">
+              <summary>Full relative-return metrics for both horizons</summary>
+              <div class="quantcore-details-body">
+                <table class="quantcore-table" aria-describedby="qc-r2-note">
+                  <caption>Cross-sectional out-of-sample metrics</caption>
+                  <thead><tr><th scope="col">Horizon</th><th scope="col">Model</th><th scope="col">Rank IC</th><th scope="col">OOS R²</th><th scope="col">Rank accuracy</th></tr></thead>
+                  <tbody id="qc-metrics-table"></tbody>
+                </table>
+                <p id="qc-r2-note">¹ The historical-mean model’s R² uses zero return as its benchmark. Ridge and LightGBM use the historical mean.</p>
+              </div>
+            </details>
+          </section>
+
+          <section id="qc-portfolio" class="quantcore-section" aria-labelledby="qc-portfolio-title">
+            <h2 id="qc-portfolio-title">Portfolio risk in historical replay</h2>
+            <p class="quantcore-intro">Covariance minimum-variance allocation reduced realised variance in all three folds at the same target exposure. Returns and Sharpe rankings varied by fold.</p>
+            <div class="quantcore-portfolio-grid">
+              <figure class="quantcore-card quantcore-plot">
+                <h3>Reduction in realised variance</h3>
+                <div id="qc-risk-plot"></div>
+                <figcaption>V3 historical replay · $100,000 starting capital · three 40-session folds · 60% target gross exposure · long-only, no leverage · 10 bp assumed per side.</figcaption>
+              </figure>
+              <aside class="quantcore-card quantcore-tradeoffs" aria-label="Rebalancing trade-offs">
+                <h3>What changed with a cost penalty</h3>
+                <dl class="quantcore-specs">
+                  <div><dt>Turnover</dt><dd><strong>11.7–16.6% lower</strong> than the covariance baseline.</dd></div>
+                  <div><dt>Realised variance</dt><dd><strong>2.0–3.9% higher</strong> than that same baseline.</dd></div>
+                  <div><dt>Combined significance tests</dt><dd>Across <strong>2,844 tests</strong>, the lowest Holm-adjusted <var>p</var>-value was <strong>0.2844</strong>.</dd></div>
+                </dl>
+              </aside>
+            </div>
+          </section>
+
+          <section id="qc-validation" class="quantcore-section" aria-labelledby="qc-validation-title">
+            <h2 id="qc-validation-title">Walk-forward validation</h2>
+            <p class="quantcore-intro">Each outer fold uses earlier sessions to choose a model, then evaluates it on a later 40-session window.</p>
+            <ol class="quantcore-timeline" aria-label="Chronological validation sequence">
+              <li><strong>Train</strong><span>At least 194 past sessions. Use only labels that have matured by the training cutoff.</span></li>
+              <li><strong>Purge &amp; embargo</strong><span>Remove overlapping label windows and retain a one-session gap.</span></li>
+              <li><strong>Tune</strong><span>Use two inner validation windows of 20 sessions each. Fit preprocessing on training data.</span></li>
+              <li><strong>Test</strong><span>Score 40 future sessions. Only later folds can add these dates to training history.</span></li>
+            </ol>
+            <p class="quantcore-intro">Scaling, missing-value handling, feature selection, and model coefficients are fitted on training data. Regime models use filtered probabilities based on information available at that time. Session-block bootstrap preserves dependence within trading days, and Holm adjustment accounts for multiple comparisons.</p>
+          </section>
+
+          <section id="qc-costs" class="quantcore-section" aria-labelledby="qc-costs-title">
+            <h2 id="qc-costs-title">Trading costs &amp; interpretation</h2>
+            <div class="quantcore-grid">
+              <article class="quantcore-card">
+                <h3>Paper-order assumptions</h3>
+                <p>The limit-order policy uses a 1% price collar. Its cost model uses 1 bp for fees, 2 bp for slippage, 2 bp for spread, and a market-impact coefficient of 5 bp. These configured inputs are used to estimate order costs.</p>
+              </article>
+              <article class="quantcore-card">
+                <h3>Historical replay assumptions</h3>
+                <p>One-way scenarios use 0, 5, 10, 20, or 50 bp. Account-level fees, venue-level matching, and realised execution costs remain unverified. The replay used historical exploratory data and did not establish an economic edge. The registered 450-session forward SPY variance evaluation is pending.</p>
+              </article>
+            </div>
+          </section>
+
+          <section class="quantcore-section" aria-labelledby="qc-dashboard-title">
+            <h2 id="qc-dashboard-title">Research dashboard</h2>
+            <figure class="content-media quantcore-dashboard">
+              <img src="./assets/projects/quantcore-dashboard.jpg" loading="lazy" alt="QuantCore dashboard with a price chart, market summary, and research pipeline" />
+              <figcaption>Demo workspace with synthetic market data.</figcaption>
+            </figure>
+          </section>
+        </div>
+      </template>
     </main>
 
+    <script src="./quantcore-detail.js"></script>
     <script src="./project-detail.js"></script>
     <script src="./theme.js"></script>
   </body>
