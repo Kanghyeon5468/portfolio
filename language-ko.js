@@ -862,6 +862,10 @@ const koreanTranslations = {
     "구간 {index} · GARCH 대비",
 
   // QuantCore dataset and development history
+  "2026.06 (early)":
+    "2026.06초",
+  "2026.06 (late)":
+    "2026.06말",
   "Development timeline":
     "개발 및 연구 타임라인",
   "From the first SPY trading prototype to QuantCore’s current research and planned validation.":
@@ -902,26 +906,18 @@ const koreanTranslations = {
     "향후 독립 검증 계획",
   "for the next evaluation.":
     "을 참고하세요.",
-  "December 2025":
-    "2025년 12월",
   "SPY 5-minute trading prototype":
     "SPY 5분봉 자동매매 프로젝트 시작",
   "Collected market data through the Alpaca API, analysed SPY 5-minute bars, and built buy and sell rules using technical indicators.":
     "Alpaca API로 시장 데이터를 수집하고 SPY 5분봉 가격을 분석했습니다. 기술적 지표를 활용해 매수·매도 규칙을 개발했습니다.",
-  "April–May 2026":
-    "2026년 4~5월",
   "Machine-learning price forecasts":
     "머신러닝 기반 주가 예측",
   "Trained a Random Forest classifier using RSI, MACD, VWAP, and momentum. Applied time-series cross-validation and probability calibration, then connected the workflow to Alpaca Paper.":
     "RSI, MACD, VWAP, 모멘텀을 입력으로 Random Forest 분류 모델을 학습했습니다. 시계열 교차 검증과 확률 보정을 적용하고 Alpaca 모의투자에 연결했습니다.",
-  "Second half of 2026":
-    "2026년 하반기",
   "Expansion into the QuantCore platform":
     "QuantCore 금융 분석 플랫폼으로 확장",
   "Added multi-asset data collection, SEC filings and 13F analysis, a backtesting engine, portfolio management, and a financial research dashboard.":
     "다종목 데이터 수집과 SEC 기업공시·13F 분석을 도입했습니다. 백테스트 엔진과 포트폴리오 관리 기능을 구축하고 금융 데이터 분석 대시보드를 개발했습니다.",
-  "Early December 2026":
-    "2026년 12월 초",
   "Model research and validation framework":
     "모델 연구 및 검증 체계 구축",
   "Compared Ridge, Huber, LightGBM, XGBoost, and PyTorch in daily-bar research across 100 stocks. Added nested walk-forward validation, leakage controls, significance testing, portfolio accounting, and transaction-cost assumptions.":
@@ -938,8 +934,6 @@ const koreanTranslations = {
     "SPY 15분 실현분산 예측의 초과 QLIKE 손실 최대 63.8% 감소",
   "Prediction rows pool models, symbols, horizons, and folds. The best historical fold compares GARCH with intraday seasonality after subtracting the QLIKE loss at the realised variance.":
     "예측 행 수는 모델·종목·예측 기간·검증 구간을 합한 값입니다. 최대 개선율은 과거 한 구간에서 GARCH를 장중 계절성 기준과 비교한 값입니다. 두 손실에서 실제 실현분산을 예측값으로 사용했을 때의 QLIKE를 차감해 계산했습니다.",
-  "Mid-December 2026":
-    "2026년 12월 중순",
   "Alternative financial data research":
     "대체 금융 데이터 연구",
   "Analysed financial statements, earnings, Form 4 insider transactions, 13F holdings, and the publication and revision history of macroeconomic releases.":
@@ -948,8 +942,6 @@ const koreanTranslations = {
     "SEC Form 4 공시 2,403건 파싱",
   "27–31× faster synthetic bootstrap benchmark":
     "합성 부트스트랩 벤치마크 약 27~31배 가속",
-  "December 16, 2026":
-    "2026년 12월 16일",
   "Market regimes and forecast uncertainty":
     "시장 국면 및 예측 불확실성 분석",
   "Compared HMM and Markov-switching regimes, regime-specific models, ensembles with dynamic weights, Conformal Prediction, and selective forecasts based on uncertainty.":
@@ -982,8 +974,6 @@ const koreanTranslations = {
     "연구 파일 21,973개 보존 · 8.77GB",
   "21,977 SHA-256 checks passed":
     "SHA-256 무결성 검사 21,977건 통과",
-  "December 16–17, 2026":
-    "2026년 12월 16~17일",
   "Real-time forecast and monitoring infrastructure":
     "실시간 예측 및 운영 인프라 개발",
   "Built an event-driven forecasting engine with reconnect and checkpoint recovery, model monitoring, and independent forward validation. A connection diagnostic verified Alpaca IEX WebSocket authentication and subscriptions.":
